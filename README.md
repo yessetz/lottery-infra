@@ -1,0 +1,42 @@
+# Lottery Lab
+
+Local research platform for Powerball history and frequency analysis. Use the four existing sibling repositories under the same parent directory. Docker Desktop and Compose are required. Node and Python are used by validation and integration scripts.
+
+## Run locally
+
+```bash
+make start
+make sync
+make stop
+```
+
+`make start` creates ignored local configuration, applies migrations, starts all services and imports due unresolved dates. Open http://localhost:8080. `make stop` preserves the live database volume.
+
+```bash
+make start-fixture
+make sync-fixture
+make stop-fixture
+```
+
+Fixture mode is available at http://localhost:8081 and uses a separate project, credentials and database volume. It never contacts the live provider.
+
+## Verification
+
+```bash
+make docs-install
+make check
+make check-contracts
+make e2e-install
+make test-integration
+make test-live
+```
+
+Install web dependencies with `npm ci` in lottery-web before the contract generation check. The browser integration suite uses an isolated fixture project that is cleaned up automatically. `test-live` checks the already-running real data stack. See the [local runbook](docs/runbooks/local.md) and [acceptance evidence](docs/tasks/actual/LOT-015-integration/evidence/acceptance.md).
+
+## Repositories
+
+- [API](https://github.com/yessetz/lottery-api): rules, source adapters, API and persistence.
+- [Analysis](https://github.com/yessetz/lottery-analysis): private worker and frequency calculations.
+- [Web](https://github.com/yessetz/lottery-web): typed client and dashboard.
+
+[Task index](docs/tasks/README.md) · [Architecture](docs/architecture/system.md) · [Storage and state diagrams](docs/architecture/storage.md) · [Review order](docs/tasks/actual/LOT-015-integration/evidence/review-order.md)
