@@ -9,6 +9,8 @@
 - Risk: policy drift and remote races. Canonical policy: infra `docs/governance/policy.md`.
 - Acceptance: policy present, task states unique, links and required fields valid.
 - Security: credentials and raw data excluded by policy and ignore rules. Recovery: review scoped diff and correct on task branch.
+- Review evidence: [https://github.com/yessetz/lottery-infra/pull/1](https://github.com/yessetz/lottery-infra/pull/1). Implementation head at review snapshot `db6f3b9adef8802775fbf1811e00bcfeea199945`. Target `main`, eventual base `main`. Recorded 2026-12-21T02:35:20+00:00. Awaiting review and merge.
+
 
 ```mermaid
 flowchart LR

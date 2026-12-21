@@ -9,6 +9,8 @@
 - Security and recovery: scoped changes, no committed credentials or raw datasets. Validate and correct failures on this branch. Revert scoped changes if needed, preserve database volumes.
 - Risk: dependent PRs and environment availability. Record actual checks before marking ready.
 - Interface and data lineage: see implementation and canonical contracts in the owning repository.
+- Review evidence: [https://github.com/yessetz/lottery-infra/pull/2](https://github.com/yessetz/lottery-infra/pull/2). Implementation head at review snapshot `6dbb404e7b411f8294f7950c8b1212a549f72619`. Target `docs/LOT-001-governance`, eventual base `main`. Recorded 2026-12-21T02:35:20+00:00. Awaiting review and merge.
+
 
 ```mermaid
 flowchart TD

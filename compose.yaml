@@ -4,9 +4,9 @@ x-api: &api
     context: ../lottery-api
     target: runtime
   environment: &api-env
-    DATABASE_URL: postgresql+psycopg://lottery:${POSTGRES_PASSWORD:-local-config-only}@db:5432/lottery
+    DATABASE_URL: postgresql+psycopg://lottery:${POSTGRES_PASSWORD:?Run make start to generate configuration}@db:5432/lottery
     DATA_MODE: ${DATA_MODE:-live}
-    WORKER_TOKEN: ${WORKER_TOKEN:-local-config-only}
+    WORKER_TOKEN: ${WORKER_TOKEN:?Run make start to generate configuration}
     FIXTURE_NOW: ${FIXTURE_NOW:-2026-12-17T12:00:00Z}
     FIXTURE_SCENARIO: ${FIXTURE_SCENARIO:-initial}
 services:
@@ -14,7 +14,7 @@ services:
     image: postgres:17-alpine@sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73
     environment:
       POSTGRES_USER: lottery
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-config-only}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run make start to generate configuration}
       POSTGRES_DB: lottery
     volumes:
       - postgres-data:/var/lib/postgresql/data
@@ -25,7 +25,7 @@ services:
       retries: 30
   migrate:
     <<: *api
-    command: [sh, -c, 'if [ -f alembic.ini ]; then alembic upgrade head; fi']
+    command: [alembic, upgrade, head]
     depends_on:
       db:
         condition: service_healthy
@@ -45,7 +45,7 @@ services:
       target: runtime
     environment:
       API_URL: http://api:8000
-      WORKER_TOKEN: ${WORKER_TOKEN:-local-config-only}
+      WORKER_TOKEN: ${WORKER_TOKEN:?Run make start to generate configuration}
     depends_on:
       api:
         condition: service_healthy
@@ -54,6 +54,13 @@ services:
       interval: 5s
       timeout: 5s
       retries: 12
+  sync:
+    <<: *api
+    profiles: [jobs]
+    command: [python, -m, app.cli, sync]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
   web:
     build:
       context: ../lottery-web

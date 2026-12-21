@@ -1,0 +1,38 @@
+import {test,expect} from '@playwright/test';
+
+test('stored drawings reach both heat map pools with keyboard and responsive access',async({page,request})=>{
+  const summary=await request.get('/api/v1/games/powerball/sync-status');
+  expect(summary.ok()).toBeTruthy();
+  const status=await summary.json();
+  expect(status.data_mode).toBe(process.env.LOTTERY_TEST_MODE??'fixture');
+  expect(status.confirmed).toBeGreaterThan(0);
+  expect(status.outstanding).toBe(0);
+  await page.goto('/');
+  await expect(page.getByRole('heading',{name:'Powerball analysis'})).toBeVisible();
+  await expect(page.getByRole('region',{name:'White balls'})).toBeVisible({timeout:45000});
+  const white=page.getByRole('region',{name:'White balls'});
+  const red=page.getByRole('region',{name:'Red Powerball'});
+  await expect(white.getByRole('button')).toHaveCount(69);
+  await expect(red.getByRole('button')).toHaveCount(26);
+  await expect(page.getByRole('table',{name:'Confirmed Powerball drawing history'})).toBeVisible();
+  await expect(page.getByText(`${status.confirmed.toLocaleString()} draws selected`,{exact:true})).toBeVisible();
+  const games=await (await request.get('/api/v1/games')).json();
+  const heat=await request.get('/api/v1/games/powerball/heatmaps',{params:{from:games.items[0].history_start,to:status.latest_confirmed_date}});
+  expect(heat.status()).toBe(200);
+  const result=await heat.json();
+  expect(result.white.reduce((total:number,c:{count:number})=>total+c.count,0)).toBe(result.sample_size*5);
+  expect(result.red.reduce((total:number,c:{count:number})=>total+c.count,0)).toBe(result.sample_size);
+  expect((await request.get('/internal/v1/jobs/claim')).status()).toBe(404);
+  if(process.env.LOTTERY_SCREENSHOT) await page.screenshot({path:process.env.LOTTERY_SCREENSHOT,fullPage:true});
+  const tableToggle=white.getByText('White balls data table',{exact:true});
+  await tableToggle.focus(); await page.keyboard.press('Enter');
+  await expect(white.getByRole('table',{name:'White balls observed and fair probabilities'})).toBeVisible();
+  await tableToggle.focus(); await page.keyboard.press('Enter');
+  await page.getByLabel('Start date').fill(status.latest_confirmed_date);
+  await page.getByLabel('End date').fill(status.latest_confirmed_date);
+  await page.getByRole('button',{name:'Apply filters'}).click();
+  await expect(page.getByText('1 draw selected',{exact:true})).toBeVisible({timeout:45000});
+  await expect(page.getByRole('table',{name:'Confirmed Powerball drawing history'}).getByRole('row')).toHaveCount(2);
+  await page.setViewportSize({width:390,height:844});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
+});
