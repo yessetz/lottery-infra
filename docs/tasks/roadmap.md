@@ -47,3 +47,31 @@ flowchart TD
   T050 --> Approve{User approves provisioning}
   Approve -->|Yes| T051[LOT-051 deployment]
 ```
+
+## Verified LOT-001 governance merges
+
+- [lottery-infra #1](https://github.com/yessetz/lottery-infra/pull/1) · `ccfac2e435732cd1057e5b8c2d96380f29d78abc` · 2026-12-21T02:44:11Z
+- [lottery-api #1](https://github.com/yessetz/lottery-api/pull/1) · `f5c41bec79e012270049ca1c25897e5b6c1aae30` · 2026-12-21T02:44:20Z
+- [lottery-analysis #1](https://github.com/yessetz/lottery-analysis/pull/1) · `d45857ba2b78110d6cf9b458c06d27f705e32643` · 2026-12-21T02:44:26Z
+- [lottery-web #1](https://github.com/yessetz/lottery-web/pull/1) · `73b5343cbc0e74abeac14b3e5c0a5aa140aea694` · 2026-12-21T02:44:34Z
+
+## Verified LOT-002 scaffolds merges
+
+- [lottery-infra #2](https://github.com/yessetz/lottery-infra/pull/2) · `5563fa9a68dc72ece711014f7b78f4a455155c3c` · 2026-12-21T02:52:48Z
+- [lottery-api #2](https://github.com/yessetz/lottery-api/pull/2) · `7fe997aaf2cd1ef8f8e1eb7a1ec4761aa4cd4830` · 2026-12-21T02:52:54Z
+- [lottery-analysis #2](https://github.com/yessetz/lottery-analysis/pull/2) · `b99eb4f138702e6d9435638c27aa50f439b7089c` · 2026-12-21T02:53:02Z
+- [lottery-web #2](https://github.com/yessetz/lottery-web/pull/2) · `a52b1864563d09cecd56cafaf87eb91eb9dac474` · 2026-12-21T02:53:10Z
+
+## Verified LOT-003 Compose merge
+
+- [lottery-infra #3](https://github.com/yessetz/lottery-infra/pull/3) · `090db56cece73ef80b597a487a1d7b4a13381b4d` · 2026-12-21T03:02:36Z
+
+
+## M0 documentation closeout merged
+
+- [lottery-infra closeout](https://github.com/yessetz/lottery-infra/pull/5) · `9bc482309645d5a0495d5b05489d366e8e72a82b` · 2026-12-21T03:06:30Z
+- [lottery-api closeout](https://github.com/yessetz/lottery-api/pull/7) · `06eed9d1a4665ac7bf9d0c28a8f46c6cd9e15171` · 2026-12-21T03:06:35Z
+- [lottery-analysis closeout](https://github.com/yessetz/lottery-analysis/pull/4) · `345f7c0cdb5ad6a0bec878651981b9e966e0889f` · 2026-12-21T03:06:40Z
+- [lottery-web closeout](https://github.com/yessetz/lottery-web/pull/4) · `4d9f012e6a37cbbeedf77a4a95f97b95680df972` · 2026-12-21T03:06:46Z
+
+M0 implementation and documentation closeout have merged. M1 starts at LOT-010.
