@@ -1,0 +1,9 @@
+# Task index
+
+Stable lookup: search `docs/tasks` for the task ID. The record directory moves when status changes.
+
+| ID | Record | State |
+|---|---|---|
+| LOT-001 | [Governance](actual/LOT-001-governance/README.md) | actual |
+
+[Global reserved IDs and owners](roadmap.md)
