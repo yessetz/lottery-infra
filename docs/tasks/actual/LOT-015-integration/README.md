@@ -1,7 +1,7 @@
 # LOT-015 • Full-stack integration
 
-- State: actual, active or awaiting review. Owner: yessetz/lottery-infra. Milestone: M1. Priority: milestone-critical.
-- Created and updated UTC: 2026-12-21T02:32:00+00:00. History: planned → active.
+- State: actual, awaiting dependency review. Owner: yessetz/lottery-infra. Milestone: M1. Priority: milestone-critical.
+- Created UTC: 2026-12-21T02:32:00+00:00. Updated UTC: 2026-12-21T02:38:47+00:00. History: planned → active → awaiting review.
 - User need and scope: Full-stack integration. Later milestones follow the global roadmap.
 - Dependencies: LOT-003 and LOT-010 through LOT-014. Merge after dependencies. Branch: `feat/LOT-015-integration`.
 - Implementation paths: compose.yaml, tests/integration, tests/e2e, scripts/check_contracts.py, docs/runbooks/local.md.
@@ -9,6 +9,8 @@
 - Security and recovery: scoped changes, no committed credentials or raw datasets. Validate and correct failures on this branch. Revert scoped changes if needed, preserve database volumes.
 - Risk: dependent PRs and environment availability. Record actual checks before marking ready.
 - Interface and data lineage: see implementation and canonical contracts in the owning repository.
+- Review evidence: [PR #4](https://github.com/yessetz/lottery-infra/pull/4). Implementation head `8bc1c7f21664c8c3a5d8a697e11051776e3b066c`. Target `feat/LOT-003-compose`, eventual base `main`. Recorded 2026-12-21T02:38:17+00:00. Awaiting review and merge.
+
 
 ```mermaid
 flowchart TD

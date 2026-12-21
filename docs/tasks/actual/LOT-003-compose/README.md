@@ -1,7 +1,7 @@
 # LOT-003 • Local Compose orchestration
 
-- State: actual, active or awaiting review. Owner: yessetz/lottery-infra. Milestone: M0. Priority: milestone-critical.
-- Created and updated UTC: 2026-12-21T02:17:00+00:00. History: planned → active.
+- State: actual, awaiting dependency review. Owner: yessetz/lottery-infra. Milestone: M0. Priority: milestone-critical.
+- Created UTC: 2026-12-21T02:17:00+00:00. Updated UTC: 2026-12-21T02:38:47+00:00. History: planned → active → awaiting review.
 - User need and scope: Local Compose orchestration. Later milestones follow the global roadmap.
 - Dependencies: LOT-002. Merge after dependencies. Branch: `feat/LOT-003-compose`.
 - Implementation paths: compose.yaml, Makefile, docs/runbooks/local.md.

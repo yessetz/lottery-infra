@@ -1,7 +1,7 @@
 # LOT-002 • Scaffolds and CI
 
-- State: actual, active or awaiting review. Owner: yessetz/lottery-infra. Milestone: M0. Priority: milestone-critical.
-- Created and updated UTC: 2026-12-21T02:15:46+00:00. History: planned → active.
+- State: actual, awaiting dependency review. Owner: yessetz/lottery-infra. Milestone: M0. Priority: milestone-critical.
+- Created UTC: 2026-12-21T02:15:46+00:00. Updated UTC: 2026-12-21T02:38:47+00:00. History: planned → active → awaiting review.
 - User need and scope: Scaffolds and CI. Later milestones follow the global roadmap.
 - Dependencies: LOT-001. Merge after dependencies. Branch: `feat/LOT-002-scaffold-ci`.
 - Implementation paths: Dockerfile or Makefile, .github/workflows, tools/docs.

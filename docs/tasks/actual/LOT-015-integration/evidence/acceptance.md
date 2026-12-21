@@ -58,3 +58,5 @@ Contract SHA256 public `0c0d46555f1002f9323f87827f17e040082b2d51aa13701e8f79939e
 The first browser assertion requested a different date range from the dashboard and encountered a legitimate pending calculation. The assertion was corrected to request the dashboard's exact range. Both modes passed subsequent complete reruns. A Starlette/AnyIO deprecation warning remains during API tests.
 
 Synthetic screen evidence lives in the web LOT-014 task record. Live service remains running at http://localhost:8080. No M2–M5 implementation, merge or provisioning performed. Cross-repository CI access is deferred; local integration passed without additional repository credentials.
+
+Separate `make start-fixture` and `make sync-fixture` also passed with three synthetic draws, one first-run adapter request and zero on the unchanged run. `make stop-fixture` preserved that isolated fixture volume. See [review order and implementation SHAs](review-order.md).

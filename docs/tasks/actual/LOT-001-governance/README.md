@@ -1,7 +1,7 @@
 # LOT-001 • Governance and task system
 
 - State: actual, awaiting review. Owner: yessetz/lottery-infra. Priority: foundational. Milestone: M0.
-- Created and updated UTC: 2026-12-21T02:13:37+00:00. History: planned → active.
+- Created UTC: 2026-12-21T02:13:37+00:00. Updated UTC: 2026-12-21T02:38:47+00:00. History: planned → active → awaiting review.
 - Need: independently maintain repository policies and durable task records.
 - Scope: governance, task directories, traceability and documentation validation. Deployment and application implementation follow other tasks.
 - Dependencies: verified owner, empty remote and authorized initialization.
