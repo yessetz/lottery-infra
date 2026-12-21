@@ -29,4 +29,11 @@
 - [lottery-analysis #1](https://github.com/yessetz/lottery-analysis/pull/1) · `d45857ba2b78110d6cf9b458c06d27f705e32643` · 2026-12-21T02:44:26Z
 - [lottery-web #1](https://github.com/yessetz/lottery-web/pull/1) · `73b5343cbc0e74abeac14b3e5c0a5aa140aea694` · 2026-12-21T02:44:34Z
 
-M0 closeout remains in draft while LOT-002 and LOT-003 complete review.
+## Verified LOT-002 scaffolds merges
+
+- [lottery-infra #2](https://github.com/yessetz/lottery-infra/pull/2) · `5563fa9a68dc72ece711014f7b78f4a455155c3c` · 2026-12-21T02:52:48Z
+- [lottery-api #2](https://github.com/yessetz/lottery-api/pull/2) · `7fe997aaf2cd1ef8f8e1eb7a1ec4761aa4cd4830` · 2026-12-21T02:52:54Z
+- [lottery-analysis #2](https://github.com/yessetz/lottery-analysis/pull/2) · `b99eb4f138702e6d9435638c27aa50f439b7089c` · 2026-12-21T02:53:02Z
+- [lottery-web #2](https://github.com/yessetz/lottery-web/pull/2) · `a52b1864563d09cecd56cafaf87eb91eb9dac474` · 2026-12-21T02:53:10Z
+
+M0 closeout remains in draft while LOT-003 completes review.
