@@ -36,4 +36,8 @@
 - [lottery-analysis #2](https://github.com/yessetz/lottery-analysis/pull/2) · `b99eb4f138702e6d9435638c27aa50f439b7089c` · 2026-12-21T02:53:02Z
 - [lottery-web #2](https://github.com/yessetz/lottery-web/pull/2) · `a52b1864563d09cecd56cafaf87eb91eb9dac474` · 2026-12-21T02:53:10Z
 
-M0 closeout remains in draft while LOT-003 completes review.
+## Verified LOT-003 Compose merge
+
+- [lottery-infra #3](https://github.com/yessetz/lottery-infra/pull/3) · `090db56cece73ef80b597a487a1d7b4a13381b4d` · 2026-12-21T03:02:36Z
+
+All M0 implementation PRs merged and acceptance satisfied. M0 grouped documentation closeout is ready for review after CI passes. LOT-010 can enter M1 review.

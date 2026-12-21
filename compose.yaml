@@ -1,0 +1,72 @@
+name: lottery-live
+x-api: &api
+  build:
+    context: ../lottery-api
+    target: runtime
+  environment: &api-env
+    DATABASE_URL: postgresql+psycopg://lottery:${POSTGRES_PASSWORD:-local-config-only}@db:5432/lottery
+    DATA_MODE: ${DATA_MODE:-live}
+    WORKER_TOKEN: ${WORKER_TOKEN:-local-config-only}
+    FIXTURE_NOW: ${FIXTURE_NOW:-2026-12-17T12:00:00Z}
+    FIXTURE_SCENARIO: ${FIXTURE_SCENARIO:-initial}
+services:
+  db:
+    image: postgres:17-alpine@sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73
+    environment:
+      POSTGRES_USER: lottery
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-config-only}
+      POSTGRES_DB: lottery
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U lottery -d lottery']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  migrate:
+    <<: *api
+    command: [sh, -c, 'if [ -f alembic.ini ]; then alembic upgrade head; fi']
+    depends_on:
+      db:
+        condition: service_healthy
+  api:
+    <<: *api
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready', timeout=3)"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+  analysis:
+    build:
+      context: ../lottery-analysis
+      target: runtime
+    environment:
+      API_URL: http://api:8000
+      WORKER_TOKEN: ${WORKER_TOKEN:-local-config-only}
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://api:8000/health/ready', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  web:
+    build:
+      context: ../lottery-web
+      target: runtime
+    ports:
+      - '127.0.0.1:${WEB_PORT:-8080}:8080'
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, wget, -qO, /dev/null, 'http://127.0.0.1:8080/']
+      interval: 3s
+      timeout: 5s
+      retries: 15
+volumes:
+  postgres-data:
