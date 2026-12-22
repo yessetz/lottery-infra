@@ -75,3 +75,17 @@ flowchart TD
 - [lottery-web closeout](https://github.com/yessetz/lottery-web/pull/4) · `4d9f012e6a37cbbeedf77a4a95f97b95680df972` · 2026-12-21T03:06:46Z
 
 M0 implementation and documentation closeout have merged. M1 starts at LOT-010.
+
+## Verified M1 implementation merges
+
+| Task | Repository and PR | Merged SHA | UTC merge time |
+|---|---|---|---|
+| LOT-010 | [lottery-api #3](https://github.com/yessetz/lottery-api/pull/3) | `460f0a99aa754f850ef4e5161f74710710ac7a82` | 2026-12-21T03:14:16Z |
+| LOT-011 | [lottery-api #4](https://github.com/yessetz/lottery-api/pull/4) | `011f5003d6ce15e93211a9c07489e78e356e9cf4` | 2026-12-21T03:20:28Z |
+| LOT-012 | [lottery-api #5](https://github.com/yessetz/lottery-api/pull/5) | `7e76c73aa51f154ad49129227d80a9af6b918184` | 2026-12-21T03:56:57Z |
+| LOT-013 | [lottery-api #6](https://github.com/yessetz/lottery-api/pull/6) | `d64defc6f5cfcb2ca08d8493eb122d6d1ea3d559` | 2026-12-21T03:59:54Z |
+| LOT-013 | [lottery-analysis #3](https://github.com/yessetz/lottery-analysis/pull/3) | `da8b25a84935cf817cba51fe4b12e784de2f64e9` | 2026-12-21T04:02:38Z |
+| LOT-014 | [lottery-web #3](https://github.com/yessetz/lottery-web/pull/3) | `7ad760b4d73c5dc66f43155c542acd3f8441f872` | 2026-12-21T04:06:29Z |
+| LOT-015 | [lottery-infra #4](https://github.com/yessetz/lottery-infra/pull/4) | `a3d4f34d5cc680ce2e594103629380a96fa4fe31` | 2026-12-22T02:47:12Z |
+
+All M1 implementation PRs merged. Local acceptance is complete. Merge the scoped M1 documentation closeouts to finish status recording. LOT-020 is the next implementation task.

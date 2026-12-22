@@ -60,3 +60,7 @@ The first browser assertion requested a different date range from the dashboard 
 Synthetic screen evidence lives in the web LOT-014 task record. Live service remains running at http://localhost:8080. No M2–M5 implementation, merge or provisioning performed. Cross-repository CI access is deferred; local integration passed without additional repository credentials.
 
 Separate `make start-fixture` and `make sync-fixture` also passed with three synthetic draws, one first-run adapter request and zero on the unchanged run. `make stop-fixture` preserved that isolated fixture volume. See [review order and implementation SHAs](review-order.md).
+
+## Final post-merge live recheck
+
+December 21, 2026 Eastern Time: `make test-live` passed (1 Playwright test). API coverage remained 1,448 confirmed of 1,448 due, latest confirmed December 19, zero outstanding dates and zero last-run provider requests. The live stack remains available at http://localhost:8080. All M1 implementation PR merges were verified on GitHub.
