@@ -11,3 +11,5 @@ assert status['data_mode']=='live' and status['source']=='ny_open_data'
 assert status['confirmed']>0 and status['outstanding']==0 and not status['stale'],status
 print(json.dumps({name:status[name] for name in ('confirmed','expected_due','outstanding','latest_confirmed_date','last_run')},sort_keys=True))
 run_browser(url,'live',os.getenv('LOTTERY_SCREENSHOT'))
+
+run_browser(url,'live',spec='forecast-live.spec.ts')

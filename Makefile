@@ -11,21 +11,22 @@ docs-install:
 check: docs-check config-check
 	python3 scripts/check_policy.py
 
-LIVE = DATA_MODE=live WEB_PORT=8080 docker compose -p lottery-live --env-file .env.live
-FIXTURE = DATA_MODE=fixture WEB_PORT=8081 docker compose -p lottery-fixture --env-file .env.fixture
+LIVE = python3 scripts/build_provenance.py live docker compose -p lottery-live --env-file .env.live
+FIXTURE = python3 scripts/build_provenance.py fixture docker compose -p lottery-fixture --env-file .env.fixture
 .PHONY: config-check start start-fixture stop stop-fixture
 config-check:
 	POSTGRES_PASSWORD=config-validation-only WORKER_TOKEN=config-validation-only docker compose config --quiet
 start:
 	python3 scripts/local_env.py live
+	$(LIVE) --profile scheduler stop sync-scheduler
 	$(LIVE) up -d --build --wait db api analysis web
-	$(LIVE) run --build --rm --no-deps sync
+	@status=0; $(LIVE) run --build --rm --no-deps sync || status=$$?; $(LIVE) up -d --build --wait sync-scheduler && exit $$status
 start-fixture:
 	python3 scripts/local_env.py fixture
 	$(FIXTURE) up -d --build --wait db api analysis web
 	$(FIXTURE) run --build --rm --no-deps sync
 stop:
-	$(LIVE) stop
+	$(LIVE) --profile scheduler stop
 stop-fixture:
 	$(FIXTURE) stop
 
@@ -46,3 +47,9 @@ test-integration:
 	python3 tests/integration/run.py
 test-live:
 	python3 tests/integration/live.py
+
+.PHONY: reconcile reconcile-fixture
+reconcile:
+	$(LIVE) run --build --rm --no-deps sync python -m app.cli reconcile
+reconcile-fixture:
+	$(FIXTURE) run --build --rm --no-deps sync python -m app.cli reconcile
