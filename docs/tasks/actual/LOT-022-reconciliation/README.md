@@ -47,3 +47,5 @@ Next: review and complete dependent tasks. Closeout requires merged SHA and date
 | R4 | Automatic scoring and audited correction | N5, N6 | tests/integration/run.py | display scored and corrected forecasts | 66.67% and 83.33% retained | passed |
 | R5 | Restart and preserve state | N7 | tests/integration/run.py | restart persistence | Five revisions, two forecasts, six evaluations | passed |
 | R6 | Live upgrade and read-only browser | N8 | tests/integration/live.py | forecast-live.spec.ts | 1448 revisions, 1448 dispatched events, zero outstanding | passed |
+
+Review: [PR #7](https://github.com/yessetz/lottery-infra/pull/7), implementation commit `59e503fab31e8b4f955c08e551906790394415cd`. Base `main`, eventual `main`.
