@@ -44,4 +44,17 @@ Both live browser tests passed. The interval scheduler's zero-request path is co
 
 ## Review and remaining work
 
-The milestone is awaiting review and dependent PR merges. Once merged, record exact merged SHAs and dates in the milestone closeout. See [forecast architecture](../../../../architecture/forecasts.md). M3 replay, M4 advanced heat maps and M5 deployment remain later milestones.
+The milestone is awaiting review and dependent PR merges. Follow this order, retargeting stacked branches to main after their parent merges.
+
+| Order | Task | Pull request | Initial target |
+|---|---|---|---|
+| 1 | LOT-020 | [API #9](https://github.com/yessetz/lottery-api/pull/9) | main |
+| 2 | LOT-020 | [Analysis #6](https://github.com/yessetz/lottery-analysis/pull/6) | main |
+| 3 | LOT-020 | [Web #6](https://github.com/yessetz/lottery-web/pull/6) | main |
+| 4 | LOT-021 | [API #10](https://github.com/yessetz/lottery-api/pull/10) | feat/LOT-020-forecast-ledger |
+| 5 | LOT-021 | [Analysis #7](https://github.com/yessetz/lottery-analysis/pull/7) | feat/LOT-020-forecast-ledger |
+| 6 | LOT-021 | [Web #7](https://github.com/yessetz/lottery-web/pull/7) | feat/LOT-020-forecast-ledger |
+| 7 | LOT-022 | [API #11](https://github.com/yessetz/lottery-api/pull/11) | feat/LOT-021-scoring |
+| 8 | LOT-022 | [Infra #7](https://github.com/yessetz/lottery-infra/pull/7) | main |
+
+ Once merged, record exact merged SHAs and dates in the milestone closeout. See [forecast architecture](../../../../architecture/forecasts.md). M3 replay, M4 advanced heat maps and M5 deployment remain later milestones.

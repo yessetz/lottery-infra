@@ -13,7 +13,7 @@
 | LOT-015 | Integration | M1 | yessetz/lottery-infra | [infra #4](https://github.com/yessetz/lottery-infra/pull/4) |
 | LOT-020 | Forecast ledger | M2 | yessetz/lottery-api, yessetz/lottery-analysis, yessetz/lottery-web | [api #9](https://github.com/yessetz/lottery-api/pull/9), [analysis #6](https://github.com/yessetz/lottery-analysis/pull/6), [web #6](https://github.com/yessetz/lottery-web/pull/6) |
 | LOT-021 | Scoring | M2 | yessetz/lottery-api, yessetz/lottery-analysis, yessetz/lottery-web | [api #10](https://github.com/yessetz/lottery-api/pull/10), [analysis #7](https://github.com/yessetz/lottery-analysis/pull/7), [web #7](https://github.com/yessetz/lottery-web/pull/7) |
-| LOT-022 | Reconciliation | M2 | yessetz/lottery-api, yessetz/lottery-infra | [api #11](https://github.com/yessetz/lottery-api/pull/11), infra publication pending |
+| LOT-022 | Reconciliation | M2 | yessetz/lottery-api, yessetz/lottery-infra | [api #11](https://github.com/yessetz/lottery-api/pull/11), [infra #7](https://github.com/yessetz/lottery-infra/pull/7) |
 | LOT-030 | Replay | M3 | yessetz/lottery-api, yessetz/lottery-analysis | Planned |
 | LOT-031 | Baseline models | M3 | yessetz/lottery-analysis | Planned |
 | LOT-032 | Comparisons | M3 | yessetz/lottery-api, yessetz/lottery-analysis, yessetz/lottery-web | Planned |
