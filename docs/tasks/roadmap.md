@@ -11,9 +11,9 @@
 | LOT-013 | Frequency analysis | M1 | yessetz/lottery-api, yessetz/lottery-analysis | [api #6](https://github.com/yessetz/lottery-api/pull/6), [analysis #3](https://github.com/yessetz/lottery-analysis/pull/3) |
 | LOT-014 | Dashboard | M1 | yessetz/lottery-web | [web #3](https://github.com/yessetz/lottery-web/pull/3) |
 | LOT-015 | Integration | M1 | yessetz/lottery-infra | [infra #4](https://github.com/yessetz/lottery-infra/pull/4) |
-| LOT-020 | Forecast ledger | M2 | yessetz/lottery-api, yessetz/lottery-web | Planned |
-| LOT-021 | Scoring | M2 | yessetz/lottery-api, yessetz/lottery-analysis, yessetz/lottery-web | Planned |
-| LOT-022 | Reconciliation | M2 | yessetz/lottery-api, yessetz/lottery-web | Planned |
+| LOT-020 | Forecast ledger | M2 | yessetz/lottery-api, yessetz/lottery-analysis, yessetz/lottery-web | [api #9](https://github.com/yessetz/lottery-api/pull/9), [analysis #6](https://github.com/yessetz/lottery-analysis/pull/6), [web #6](https://github.com/yessetz/lottery-web/pull/6) |
+| LOT-021 | Scoring | M2 | yessetz/lottery-api, yessetz/lottery-analysis, yessetz/lottery-web | [api #10](https://github.com/yessetz/lottery-api/pull/10), [analysis #7](https://github.com/yessetz/lottery-analysis/pull/7), [web #7](https://github.com/yessetz/lottery-web/pull/7) |
+| LOT-022 | Reconciliation | M2 | yessetz/lottery-api, yessetz/lottery-infra | [api #11](https://github.com/yessetz/lottery-api/pull/11), [infra #7](https://github.com/yessetz/lottery-infra/pull/7) |
 | LOT-030 | Replay | M3 | yessetz/lottery-api, yessetz/lottery-analysis | Planned |
 | LOT-031 | Baseline models | M3 | yessetz/lottery-analysis | Planned |
 | LOT-032 | Comparisons | M3 | yessetz/lottery-api, yessetz/lottery-analysis, yessetz/lottery-web | Planned |
@@ -89,3 +89,7 @@ M0 implementation and documentation closeout have merged. M1 starts at LOT-010.
 | LOT-015 | [lottery-infra #4](https://github.com/yessetz/lottery-infra/pull/4) | `a3d4f34d5cc680ce2e594103629380a96fa4fe31` | 2026-12-22T02:47:12Z |
 
 All M1 implementation PRs merged. Local acceptance is complete. Merge the scoped M1 documentation closeouts to finish status recording. LOT-020 is the next implementation task.
+
+## M2 review
+
+LOT-020, LOT-021 and LOT-022 are implemented on scoped branches, awaiting review. See the [M2 integration record](actual/LOT-022-reconciliation/README.md) for evidence and dependencies.

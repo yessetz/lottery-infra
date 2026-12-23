@@ -3,6 +3,9 @@ x-api: &api
   build:
     context: ../lottery-api
     target: runtime
+    args:
+      LOTTERY_GIT_SHA: ${LOTTERY_API_GIT_SHA:-}
+      LOTTERY_SOURCE_DIRTY: ${LOTTERY_API_SOURCE_DIRTY:-true}
   environment: &api-env
     DATABASE_URL: postgresql+psycopg://lottery:${POSTGRES_PASSWORD:?Run make start to generate configuration}@db:5432/lottery
     DATA_MODE: ${DATA_MODE:-live}
@@ -43,6 +46,9 @@ services:
     build:
       context: ../lottery-analysis
       target: runtime
+      args:
+        LOTTERY_GIT_SHA: ${LOTTERY_ANALYSIS_GIT_SHA:-}
+        LOTTERY_SOURCE_DIRTY: ${LOTTERY_ANALYSIS_SOURCE_DIRTY:-true}
     environment:
       API_URL: http://api:8000
       WORKER_TOKEN: ${WORKER_TOKEN:?Run make start to generate configuration}
@@ -61,6 +67,19 @@ services:
     depends_on:
       migrate:
         condition: service_completed_successfully
+  sync-scheduler:
+    <<: *api
+    profiles: [scheduler]
+    command: [python, -m, app.cli, sync-loop, --interval, '${SYNC_INTERVAL_SECONDS:-900}']
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [CMD, python, -c, "from app.db.connection import engine; from sqlalchemy import text; conn=engine.connect(); conn.execute(text('SELECT 1')); conn.close()"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
   web:
     build:
       context: ../lottery-web

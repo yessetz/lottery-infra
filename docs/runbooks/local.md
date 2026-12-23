@@ -16,9 +16,28 @@ flowchart TD
 
 ## History and analysis
 
-`make start` migrates and starts services, then runs the one-shot live sync. `make sync` recomputes all due unresolved dates. On complete coverage, that records zero source calls. `make start-fixture` and `make sync-fixture` use synthetic records and a separate project. The worker uses private authenticated leases and serves calculation results through the API.
+`make start` migrates and starts services, then runs the one-shot live sync and starts the periodic sync scheduler. `make sync` recomputes all due unresolved dates. On complete coverage, that records zero source calls. `make start-fixture` and `make sync-fixture` use synthetic records and a separate project. The worker uses private authenticated leases and serves calculation results through the API.
 
 For an audited correction, run `docker compose -p lottery-live --env-file .env.live run --rm --no-deps sync python -m app.cli correct --date YYYY-MM-DD --reason "Verified official correction"` after confirming the named date and source evidence. The API preserves earlier revisions and writes a durable result event in the same transaction.
+
+## Forecasts and reconciliation
+
+Open Forecasts in the local web application, choose a future eligible drawing, and lock either a manual ticket or seeded uniform tickets. Scores remain empty while the result is outstanding. After confirmation, the worker scores each locked ticket, and the web view refreshes automatically. To revise a forecast before cutoff, create a new version. The ledger retains previous versions and evaluation revisions.
+
+The live scheduler waits 900 seconds between runs by default. Set `SYNC_INTERVAL_SECONDS` in the live environment to adjust the interval (10–86400 seconds). The fixture stack uses explicit synchronization for reproducibility. Run `make sync` for an immediate eligible-gap check. Run `make reconcile` to dispatch pending result events without contacting the drawing provider. The isolated equivalent is `make reconcile-fixture`.
+
+Scoring jobs retry via authenticated worker leases. After identifying a terminal scoring failure and correcting its cause, explicitly requeue the job with an audit reason.
+
+```bash
+docker compose -p lottery-live --env-file .env.live run --rm --no-deps sync \
+  python -m app.cli retry-score --job-id JOB_ID --reason "Verified recovery reason"
+```
+
+Use the actual failed job ID. Inspect service logs with `docker compose -p lottery-live --env-file .env.live logs api analysis sync-scheduler`. A processed result event means its scoring jobs were durably dispatched. Their job status indicates completion. Repeated reconciliation preserves existing evaluations.
+
+Before upgrading an existing stack, back up the live database to a private local path outside the repositories and verify the archive with `pg_restore --list`. Stop services before a planned restoration, preserve the existing volume and verify restoration in an isolated database before changing live data. The migrations add tables without rewriting prior draw revisions.
+
+[Forecast storage and lifecycle diagrams](../architecture/forecasts.md)
 
 ## Acceptance and recovery
 
