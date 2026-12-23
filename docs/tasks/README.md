@@ -8,7 +8,7 @@ Stable lookup: search `docs/tasks` for the task ID. The record directory moves w
 | LOT-002 | [Scaffolds and CI](done/LOT-002-scaffold-ci/README.md) | done | [#2](https://github.com/yessetz/lottery-infra/pull/2) |
 | LOT-003 | [Local Compose orchestration](done/LOT-003-compose/README.md) | done | [#3](https://github.com/yessetz/lottery-infra/pull/3) |
 | LOT-015 | [Full-stack integration](done/LOT-015-integration/README.md) | done | [#4](https://github.com/yessetz/lottery-infra/pull/4) |
-| LOT-022 | [M2 integration and periodic synchronization](actual/LOT-022-reconciliation/README.md) | actual | [#7](https://github.com/yessetz/lottery-infra/pull/7) |
+| LOT-022 | [M2 integration and periodic synchronization](done/LOT-022-reconciliation/README.md) | done | [#7](https://github.com/yessetz/lottery-infra/pull/7) |
 
 [Global reserved IDs and owners](roadmap.md)
 

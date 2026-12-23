@@ -32,7 +32,7 @@ make test-integration
 make test-live
 ```
 
-Install web dependencies with `npm ci` in lottery-web before the contract generation check. The browser integration suite uses an isolated fixture project that is cleaned up automatically. `test-live` checks the already-running real data stack. See the [local runbook](docs/runbooks/local.md) and [M2 acceptance evidence](docs/tasks/actual/LOT-022-reconciliation/evidence/acceptance.md).
+Install web dependencies with `npm ci` in lottery-web before the contract generation check. The browser integration suite uses an isolated fixture project that is cleaned up automatically. `test-live` checks the already-running real data stack. See the [local runbook](docs/runbooks/local.md) and [M2 acceptance evidence](docs/tasks/done/LOT-022-reconciliation/evidence/acceptance.md).
 
 ## Repositories
 
@@ -40,4 +40,4 @@ Install web dependencies with `npm ci` in lottery-web before the contract genera
 - [Analysis](https://github.com/yessetz/lottery-analysis): private worker and frequency calculations.
 - [Web](https://github.com/yessetz/lottery-web): typed client and dashboard.
 
-[Task index](docs/tasks/README.md) · [Architecture](docs/architecture/system.md) · [Storage and state diagrams](docs/architecture/storage.md) · [Forecast lifecycle](docs/architecture/forecasts.md) · [Review order](docs/tasks/done/LOT-015-integration/evidence/review-order.md)
+[Task index](docs/tasks/README.md) · [Architecture](docs/architecture/system.md) · [Storage and state diagrams](docs/architecture/storage.md) · [Forecast lifecycle](docs/architecture/forecasts.md) · [M2 review order](docs/tasks/done/LOT-022-reconciliation/evidence/acceptance.md#review-and-remaining-work)

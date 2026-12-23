@@ -90,6 +90,17 @@ M0 implementation and documentation closeout have merged. M1 starts at LOT-010.
 
 All M1 implementation PRs merged. Local acceptance is complete. Merge the scoped M1 documentation closeouts to finish status recording. LOT-020 is the next implementation task.
 
-## M2 review
+## Verified M2 implementation merges
 
-LOT-020, LOT-021 and LOT-022 are implemented on scoped branches, awaiting review. See the [M2 integration record](actual/LOT-022-reconciliation/README.md) for evidence and dependencies.
+| Task | Repository and PR | Merged SHA | UTC merge time |
+|---|---|---|---|
+| LOT-020 | [lottery-api #9](https://github.com/yessetz/lottery-api/pull/9) | `e9db72136d29650852e773cf2fbf9bb336a27d9b` | 2026-12-22T04:00:18Z |
+| LOT-020 | [lottery-analysis #6](https://github.com/yessetz/lottery-analysis/pull/6) | `b24752a0783afd5ba43416062787da865cfb27b9` | 2026-12-22T04:10:02Z |
+| LOT-020 | [lottery-web #6](https://github.com/yessetz/lottery-web/pull/6) | `575e39b40e4eb0487ca14d655ed7c393460e796e` | 2026-12-22T04:30:16Z |
+| LOT-021 | [lottery-api #10](https://github.com/yessetz/lottery-api/pull/10) | `f4067db1557e372db61a9d0c4407e11e14ce9da2` | 2026-12-22T23:46:12Z |
+| LOT-021 | [lottery-analysis #7](https://github.com/yessetz/lottery-analysis/pull/7) | `f486e5781dbf43f2c09dfdc03a7caeff9991765f` | 2026-12-23T02:46:54Z |
+| LOT-021 | [lottery-web #7](https://github.com/yessetz/lottery-web/pull/7) | `0273d12385dea7687f81d54b8904c5553620b586` | 2026-12-23T16:45:30Z |
+| LOT-022 | [lottery-api #11](https://github.com/yessetz/lottery-api/pull/11) | `a68f2654dd2ba4a0e72d7e60186e33062ff990c3` | 2026-12-23T19:40:27Z |
+| LOT-022 | [lottery-infra #7](https://github.com/yessetz/lottery-infra/pull/7) | `c46f0635789e21e70f460bfcc6c40ce9ccd7d996` | 2026-12-23T19:40:53Z |
+
+All eight M2 implementation PRs merged to main. See the [M2 integration record](done/LOT-022-reconciliation/README.md) for acceptance and live reconciliation evidence. Merge the grouped documentation closeouts to finish milestone status recording. LOT-030 is the next implementation task after M3 planning.

@@ -32,7 +32,7 @@ Final worker contract SHA-256 `f960b32db0ab1b86a47f9d8cc6e6e5b50b45bd6f936a9981f
 | Browser | Creation, scoring/correction, heat-map history, mobile and keyboard smoke checks passed. |
 | Teardown | Removed only the unique integration project and its volume. |
 
-Browser evidence in [Web LOT-020](https://github.com/yessetz/lottery-web/blob/feat/LOT-020-forecast-ledger/docs/tasks/actual/LOT-020-forecast-ledger/evidence/forecast-creation.png) and [Web LOT-021](https://github.com/yessetz/lottery-web/blob/feat/LOT-021-scoring/docs/tasks/actual/LOT-021-scoring/evidence/forecast-scored.png).
+Browser evidence in [Web LOT-020](https://github.com/yessetz/lottery-web/blob/5572570eae836758096fa63b3dfb202d75806767/docs/tasks/actual/LOT-020-forecast-ledger/evidence/forecast-creation.png) and [Web LOT-021](https://github.com/yessetz/lottery-web/blob/248984eb31f732067d2950eb571b33a4a8006f44/docs/tasks/actual/LOT-021-scoring/evidence/forecast-scored.png).
 
 ## Live upgrade
 
@@ -42,9 +42,13 @@ The one-shot live sync reported 1,448 due and confirmed drawings, latest 2026-12
 
 Both live browser tests passed. The interval scheduler's zero-request path is covered in API tests. The long-running live process was healthy at startup. The live database is available at the local application's normal entry point.
 
+## Live scheduler follow-up
+
+On 2026-12-23T19:42:28+00:00, all five running services were healthy. Periodic run 28 imported one due drawing with one provider request and one new revision. The confirmed count increased from 1,448 to 1,449 and latest confirmed date advanced to 2026-12-21. Periodic runs 162–165 each reported zero requested, received, inserted, outstanding and source calls. Database inspection confirmed migration `006_reconciliation`, 1,449 revisions and 1,449 dispatched result events. The live ledger still had zero forecasts and zero evaluations. Re-ran `make test-live` against the running stack: both read-only browser tests passed. Re-ran `make check-contracts` using the final merged source trees: both schema hashes and the generated client matched the original acceptance results. The merged application trees were identical to the final tested feature branches.
+
 ## Review and remaining work
 
-The milestone is awaiting review and dependent PR merges. Follow this order, retargeting stacked branches to main after their parent merges.
+All eight implementation PRs merged to main in the following order. The global roadmap records their exact merge SHAs and dates.
 
 | Order | Task | Pull request | Initial target |
 |---|---|---|---|
@@ -57,4 +61,4 @@ The milestone is awaiting review and dependent PR merges. Follow this order, ret
 | 7 | LOT-022 | [API #11](https://github.com/yessetz/lottery-api/pull/11) | feat/LOT-021-scoring |
 | 8 | LOT-022 | [Infra #7](https://github.com/yessetz/lottery-infra/pull/7) | main |
 
- Once merged, record exact merged SHAs and dates in the milestone closeout. See [forecast architecture](../../../../architecture/forecasts.md). M3 replay, M4 advanced heat maps and M5 deployment remain later milestones.
+See the [verified merge table](../../../roadmap.md#verified-m2-implementation-merges). See [forecast architecture](../../../../architecture/forecasts.md). M3 replay, M4 advanced heat maps and M5 deployment remain later milestones.
