@@ -93,6 +93,6 @@ Local backup remains outside version control. Restore in a separate project to v
 | 5 | LOT-032 | [API #15](https://github.com/yessetz/lottery-api/pull/15) | feat/LOT-031-baseline-models |
 | 6 | LOT-032 | [Analysis #11](https://github.com/yessetz/lottery-analysis/pull/11) | feat/LOT-031-baseline-models |
 | 7 | LOT-032 | [Web #9](https://github.com/yessetz/lottery-web/pull/9) | main |
-| 8 | LOT-032 | Infra publication pending | main |
+| 8 | LOT-032 | [Infra #9](https://github.com/yessetz/lottery-infra/pull/9) | main |
 
 After review and the dependency merges, record exact merge SHAs and times in the grouped M3 documentation closeout. M4 advanced heat maps and experimental models follow.
