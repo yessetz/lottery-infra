@@ -42,3 +42,5 @@ The populated live database was backed up and upgraded from 006 to 008. All 1,44
 | R5 | Isolated recovery and cleanup | N9,N12 | tests/integration/replay.py | make test-replay, make test-replay-2024 | Repeat after restart, both projects removed | actual |
 
 Next review action is to merge implementation PRs in the documented dependency order. Record exact merges after review in a grouped M3 documentation closeout.
+
+Review [PR #9](https://github.com/yessetz/lottery-infra/pull/9). Implementation commit `80a5d30f000012ad5bae687d051d59b458c7ffc4`. Base `main`, eventual `main`.
