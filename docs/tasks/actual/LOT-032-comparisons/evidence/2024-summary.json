@@ -1,0 +1,153 @@
+{
+  "archive_counts": "1450|1449|34|170|1449",
+  "comparison_code_hash": "f09f22729e09af4b599fee249dd169558ae08059e9e80df1d174d9f852ed699e",
+  "configuration": {
+    "from": "2024-01-01",
+    "models": [
+      "seeded-uniform-v1",
+      "frequency-30-v1",
+      "frequency-100-v1",
+      "frequency-300-v1"
+    ],
+    "seed": "42",
+    "session": "main",
+    "tickets_per_draw": 1,
+    "to": "2024-12-31"
+  },
+  "evaluations": 1256,
+  "forecasts_per_run": 628,
+  "history_basis": "date_only",
+  "mode": "live archive copy",
+  "models": [
+    {
+      "mean_match_percentage": 5.3078556263269645,
+      "model_name": "seeded-uniform-v1",
+      "red_brier": 0.03698224852071006,
+      "red_hit_rate": 0.03184713375796178,
+      "red_hits": 5,
+      "red_skill": 0.0,
+      "red_skill_interval": {
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "red_uniform_brier": 0.03698224852071006,
+      "target_count": 157,
+      "ticket_count": 157,
+      "white_brier": 0.06721277042638102,
+      "white_hit_distribution": [
+        115,
+        39,
+        3,
+        0,
+        0,
+        0
+      ],
+      "white_skill": 0.0,
+      "white_skill_interval": {
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "white_uniform_brier": 0.06721277042638102
+    },
+    {
+      "mean_match_percentage": 6.05095541401274,
+      "model_name": "frequency-30-v1",
+      "red_brier": 0.037014101229751406,
+      "red_hit_rate": 0.025477707006369428,
+      "red_hits": 4,
+      "red_skill": -0.0008612972524779661,
+      "red_skill_interval": {
+        "lower": -0.00353153733087076,
+        "upper": 0.0016572328798102826
+      },
+      "red_uniform_brier": 0.03698224852071006,
+      "target_count": 157,
+      "ticket_count": 157,
+      "white_brier": 0.06732842623809375,
+      "white_hit_distribution": [
+        108,
+        45,
+        4,
+        0,
+        0,
+        0
+      ],
+      "white_skill": -0.0017207416236384443,
+      "white_skill_interval": {
+        "lower": -0.002982184037330848,
+        "upper": -0.00042011239541318596
+      },
+      "white_uniform_brier": 0.06721277042638102
+    },
+    {
+      "mean_match_percentage": 7.32484076433121,
+      "model_name": "frequency-100-v1",
+      "red_brier": 0.037018835035616024,
+      "red_hit_rate": 0.03184713375796178,
+      "red_hits": 5,
+      "red_skill": -0.000989299363057139,
+      "red_skill_interval": {
+        "lower": -0.005247155414012656,
+        "upper": 0.0029096407643313445
+      },
+      "red_uniform_brier": 0.03698224852071006,
+      "target_count": 157,
+      "ticket_count": 157,
+      "white_brier": 0.0674250563562491,
+      "white_hit_distribution": [
+        101,
+        49,
+        6,
+        1,
+        0,
+        0
+      ],
+      "white_skill": -0.003158416600318459,
+      "white_skill_interval": {
+        "lower": -0.004709074517316942,
+        "upper": -0.0015870219446655809
+      },
+      "white_uniform_brier": 0.06721277042638102
+    },
+    {
+      "mean_match_percentage": 6.369426751592357,
+      "model_name": "frequency-300-v1",
+      "red_brier": 0.03708959668149098,
+      "red_hit_rate": 0.03184713375796178,
+      "red_hits": 5,
+      "red_skill": -0.0029026942675158818,
+      "red_skill_interval": {
+        "lower": -0.0061011207006369025,
+        "upper": 0.0004805122611465618
+      },
+      "red_uniform_brier": 0.03698224852071006,
+      "target_count": 157,
+      "ticket_count": 157,
+      "white_brier": 0.06728532113697143,
+      "white_hit_distribution": [
+        110,
+        40,
+        6,
+        1,
+        0,
+        0
+      ],
+      "white_skill": -0.0010794185410030188,
+      "white_skill_interval": {
+        "lower": -0.002647787837131671,
+        "upper": 0.000471449679040575
+      },
+      "white_uniform_brier": 0.06721277042638102
+    }
+  ],
+  "paired_dates": 157,
+  "prediction_sha256": "9c93d6dd3d99ce4a845cc86bb032740320880c7b71a0406fb3eb447452deaaea",
+  "producer_git_sha": "0afa46eadedc3fedb124c96af36e564a37d97f9b",
+  "report_input_hash": "36433435edd0c9acd561e7df1228c97b11bc38a7d10c97dc200e6a61ca5003b5",
+  "reproduced_predictions_and_reports": true,
+  "runs": 2,
+  "snapshot_hash": "99a747d6d0dd7b5f5d6480cab86a086db8affe0fe7d6e6428d7d11c343ae31f8",
+  "source_calls_during_replay": 0,
+  "source_dirty": false,
+  "tickets_per_run": 628
+}

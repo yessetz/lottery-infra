@@ -13,3 +13,5 @@ print(json.dumps({name:status[name] for name in ('confirmed','expected_due','out
 run_browser(url,'live',os.getenv('LOTTERY_SCREENSHOT'))
 
 run_browser(url,'live',spec='forecast-live.spec.ts')
+
+run_browser(url,'live',spec='experiment-live.spec.ts')

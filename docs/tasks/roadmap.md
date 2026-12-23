@@ -14,9 +14,9 @@
 | LOT-020 | Forecast ledger | M2 | yessetz/lottery-api, yessetz/lottery-analysis, yessetz/lottery-web | [api #9](https://github.com/yessetz/lottery-api/pull/9), [analysis #6](https://github.com/yessetz/lottery-analysis/pull/6), [web #6](https://github.com/yessetz/lottery-web/pull/6) |
 | LOT-021 | Scoring | M2 | yessetz/lottery-api, yessetz/lottery-analysis, yessetz/lottery-web | [api #10](https://github.com/yessetz/lottery-api/pull/10), [analysis #7](https://github.com/yessetz/lottery-analysis/pull/7), [web #7](https://github.com/yessetz/lottery-web/pull/7) |
 | LOT-022 | Reconciliation | M2 | yessetz/lottery-api, yessetz/lottery-infra | [api #11](https://github.com/yessetz/lottery-api/pull/11), [infra #7](https://github.com/yessetz/lottery-infra/pull/7) |
-| LOT-030 | Replay | M3 | yessetz/lottery-api, yessetz/lottery-analysis | Planned |
-| LOT-031 | Baseline models | M3 | yessetz/lottery-analysis | Planned |
-| LOT-032 | Comparisons | M3 | yessetz/lottery-api, yessetz/lottery-analysis, yessetz/lottery-web | Planned |
+| LOT-030 | Replay | M3 | yessetz/lottery-api, yessetz/lottery-analysis | [API #13](https://github.com/yessetz/lottery-api/pull/13), [Analysis #9](https://github.com/yessetz/lottery-analysis/pull/9) |
+| LOT-031 | Baseline models | M3 | yessetz/lottery-api, yessetz/lottery-analysis | [API #14](https://github.com/yessetz/lottery-api/pull/14), [Analysis #10](https://github.com/yessetz/lottery-analysis/pull/10) |
+| LOT-032 | Comparisons | M3 | yessetz/lottery-api, yessetz/lottery-analysis, yessetz/lottery-web, yessetz/lottery-infra | [API #15](https://github.com/yessetz/lottery-api/pull/15), [Analysis #11](https://github.com/yessetz/lottery-analysis/pull/11), [Web #9](https://github.com/yessetz/lottery-web/pull/9), Infra pending publication |
 | LOT-040 | Advanced heat maps | M4 | yessetz/lottery-api, yessetz/lottery-analysis, yessetz/lottery-web | Planned |
 | LOT-041 | Experimental models | M4 | yessetz/lottery-api, yessetz/lottery-analysis, yessetz/lottery-web | Planned |
 | LOT-050 | AWS review | M5 | yessetz/lottery-infra | Planned |
@@ -103,4 +103,8 @@ All M1 implementation PRs merged. Local acceptance is complete. Merge the scoped
 | LOT-022 | [lottery-api #11](https://github.com/yessetz/lottery-api/pull/11) | `a68f2654dd2ba4a0e72d7e60186e33062ff990c3` | 2026-12-23T19:40:27Z |
 | LOT-022 | [lottery-infra #7](https://github.com/yessetz/lottery-infra/pull/7) | `c46f0635789e21e70f460bfcc6c40ce9ccd7d996` | 2026-12-23T19:40:53Z |
 
-All eight M2 implementation PRs merged to main. See the [M2 integration record](done/LOT-022-reconciliation/README.md) for acceptance and live reconciliation evidence. Merge the grouped documentation closeouts to finish milestone status recording. LOT-030 is the next implementation task after M3 planning.
+All eight M2 implementation PRs merged to main. See the [M2 integration record](done/LOT-022-reconciliation/README.md) for acceptance and live reconciliation evidence. The M2 documentation closeouts also merged, including [API #12](https://github.com/yessetz/lottery-api/pull/12), [Analysis #8](https://github.com/yessetz/lottery-analysis/pull/8), [Web #8](https://github.com/yessetz/lottery-web/pull/8), and [Infra #8](https://github.com/yessetz/lottery-infra/pull/8). M3 begins from the verified merged baseline.
+
+## M3 review
+
+The approved M3 scope is implemented on dependent branches. Review LOT-030, LOT-031 and LOT-032 in dependency order, retargeting stacked PRs to main after predecessors merge. See the [M3 integration task](actual/LOT-032-comparisons/README.md) for measured acceptance and the review sequence.

@@ -39,6 +39,27 @@ Before upgrading an existing stack, back up the live database to a private local
 
 [Forecast storage and lifecycle diagrams](../architecture/forecasts.md)
 
+## Historical experiments
+
+Select Experiments from the web navigation. Choose historical dates, models, seed and tickets per model per drawing. Preview coverage, exclusions and the common ticket budget, then start the run. Progress and failed jobs are available under the saved experiment. Inspect paired metrics, trends, ticket distributions, individual predictions, result revision and provenance. The default 2024 calendar year is the initial validation period. The 2025 period is reserved for subsequent final evaluation after freezing model specifications.
+
+Replay uses pinned earlier stored revisions and retains its original result revision across archive corrections. Date-only reconstruction is displayed wherever historical publication evidence is incomplete. The API controls the reveal of actual results after generation. Run creation, preview, comparison and replay recovery use the existing archive.
+
+The equivalent private local CLI for a 2024 replay is:
+
+```bash
+docker compose -p lottery-live --env-file .env.live run --rm --no-deps sync \
+  python -m app.cli replay-create --from 2024-01-01 --to 2024-12-31 \
+  --models seeded-uniform-v1 frequency-30-v1 frequency-100-v1 frequency-300-v1 \
+  --tickets 1 --seed 42
+```
+
+Use the returned run ID with `python -m app.cli replay-status --run-id RUN_ID` through the same Compose service. Recover terminal failures from the web view with an audit reason or use `python -m app.cli retry-replay --run-id RUN_ID --reason "Verified recovery reason"`. Keep the original worker version available while a run is in progress. Migration 007 and 008 downgrade guards protect stored replay results. Take a private backup and verify it before migration or restore operations.
+
+`make test-replay` creates a uniquely named synthetic project with at least 300 earlier draws, exercises browser creation and scoring, then verifies a repeat after restart. `make test-replay-2024` streams a PostgreSQL archive into a private temporary file, restores it into a separate Compose project, runs the real 2024 experiment twice and checks exact reproducibility and zero replay provider calls. The archive and temporary database are removed with the test project. Only the running live database is read for the backup. `make test-live` opens the new view and previews stored history without starting an experiment.
+
+[Replay architecture and metrics](../architecture/replay.md)
+
 ## Acceptance and recovery
 
 Run `make config-check`, `make check-contracts`, `make e2e-install`, `make test-integration`, and `make test-live` from lottery-infra. The integration runner creates a uniquely named fixture project and removes only that project's containers and volumes. `test-live` verifies the running live stack, without calling the drawing provider. `make stop` preserves history. Migrations are tested from empty and through downgrade/re-upgrade in disposable databases. Preserve a database backup before any destructive schema downgrade on a populated database.
