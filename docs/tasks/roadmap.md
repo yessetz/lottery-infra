@@ -17,7 +17,7 @@
 | LOT-030 | Replay | M3 | yessetz/lottery-api, yessetz/lottery-analysis | [API #13](https://github.com/yessetz/lottery-api/pull/13), [Analysis #9](https://github.com/yessetz/lottery-analysis/pull/9) |
 | LOT-031 | Baseline models | M3 | yessetz/lottery-api, yessetz/lottery-analysis | [API #14](https://github.com/yessetz/lottery-api/pull/14), [Analysis #10](https://github.com/yessetz/lottery-analysis/pull/10) |
 | LOT-032 | Comparisons | M3 | yessetz/lottery-api, yessetz/lottery-analysis, yessetz/lottery-web, yessetz/lottery-infra | [API #15](https://github.com/yessetz/lottery-api/pull/15), [Analysis #11](https://github.com/yessetz/lottery-analysis/pull/11), [Web #9](https://github.com/yessetz/lottery-web/pull/9), [Infra #9](https://github.com/yessetz/lottery-infra/pull/9) |
-| LOT-040 | Advanced heat maps | M4 | yessetz/lottery-api, yessetz/lottery-analysis, yessetz/lottery-web, yessetz/lottery-infra | Planned |
+| LOT-040 | Advanced heat maps | M4 | yessetz/lottery-api, yessetz/lottery-analysis, yessetz/lottery-web, yessetz/lottery-infra | [Api #17](https://github.com/yessetz/lottery-api/pull/17) → [Analysis #13](https://github.com/yessetz/lottery-analysis/pull/13) → [Web #11](https://github.com/yessetz/lottery-web/pull/11) → [Infra #11](https://github.com/yessetz/lottery-infra/pull/11) |
 | LOT-041 | Experimental models | M4 | yessetz/lottery-api, yessetz/lottery-analysis, yessetz/lottery-web, yessetz/lottery-infra | Planned |
 | LOT-050 | AWS review | M5 | yessetz/lottery-infra | Planned |
 | LOT-051 | Deployment | M5 | yessetz/lottery-infra | Planned |

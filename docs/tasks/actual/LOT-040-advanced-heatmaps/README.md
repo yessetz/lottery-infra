@@ -1,6 +1,6 @@
 # LOT-040 • Advanced heat maps
 
-- State: actual, active. Owner: yessetz/lottery-infra. Priority: milestone-critical. Milestone: M4.
+- State: actual, awaiting review. Owner: yessetz/lottery-infra. Priority: milestone-critical. Milestone: M4.
 - Created UTC: 2026-12-24T23:14:13+00:00. History: planned → active.
 - Branch: `feat/LOT-040-advanced-heatmaps` from `main`. Eventual base `main`. Depends on LOT-032 comparisons.
 - Scope: Isolated integration, architecture and measured acceptance. No provider changes, new games, live model changes or deployment.
@@ -50,3 +50,5 @@ Step 4 of 8. Review LOT-040 API → Analysis → Web → Infra and then LOT-041 
 | R3 | Check filters and keyboard inspection | N3 | tests/e2e/heatmaps.spec.ts | make test-heatmaps | one browser scenario per mode | local pass |
 | R4 | Repair and correct then restart | N4 | tests/integration/heatmaps.py | make test-heatmaps | revised third slot and persisted cache | local pass |
 | R5 | Remove only disposable projects | N5 | tests/integration/isolated.py | make test-heatmaps | temporary volumes removed | local pass |
+
+Implementation commit `ab65b49761186c9fefb8a6d4098ca748f3da19ab`. Review [Api #17](https://github.com/yessetz/lottery-api/pull/17) → [Analysis #13](https://github.com/yessetz/lottery-analysis/pull/13) → [Web #11](https://github.com/yessetz/lottery-web/pull/11) → [Infra #11](https://github.com/yessetz/lottery-infra/pull/11). [CI and review status](https://github.com/yessetz/lottery-infra/pull/11/checks).
