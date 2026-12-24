@@ -105,6 +105,17 @@ All M1 implementation PRs merged. Local acceptance is complete. Merge the scoped
 
 All eight M2 implementation PRs merged to main. See the [M2 integration record](done/LOT-022-reconciliation/README.md) for acceptance and live reconciliation evidence. The M2 documentation closeouts also merged, including [API #12](https://github.com/yessetz/lottery-api/pull/12), [Analysis #8](https://github.com/yessetz/lottery-analysis/pull/8), [Web #8](https://github.com/yessetz/lottery-web/pull/8), and [Infra #8](https://github.com/yessetz/lottery-infra/pull/8). M3 begins from the verified merged baseline.
 
-## M3 review
+## Verified M3 implementation merges
 
-The approved M3 scope is implemented on dependent branches. Review LOT-030, LOT-031 and LOT-032 in dependency order, retargeting stacked PRs to main after predecessors merge. See the [M3 integration task](actual/LOT-032-comparisons/README.md) for measured acceptance and the review sequence.
+| Task | Repository and PR | Merged SHA | UTC merge time |
+|---|---|---|---|
+| LOT-030 | [lottery-api #13](https://github.com/yessetz/lottery-api/pull/13) | `f08a09e1e0622d05de9b92c25b952e1894861a20` | 2026-12-23T21:35:11Z |
+| LOT-030 | [lottery-analysis #9](https://github.com/yessetz/lottery-analysis/pull/9) | `f032a14b32192efa684151c6cd18073e8b600ed8` | 2026-12-24T01:40:41Z |
+| LOT-031 | [lottery-api #14](https://github.com/yessetz/lottery-api/pull/14) | `d29c4d5a07c99fb76d2750f7bb43e3edc3082bcb` | 2026-12-24T15:45:14Z |
+| LOT-031 | [lottery-analysis #10](https://github.com/yessetz/lottery-analysis/pull/10) | `43d96f7ee5974547d08eda48809471d1855359c6` | 2026-12-24T15:45:45Z |
+| LOT-032 | [lottery-api #15](https://github.com/yessetz/lottery-api/pull/15) | `bf9579f325858b69ba68789b48daffa25521c30c` | 2026-12-24T17:16:49Z |
+| LOT-032 | [lottery-analysis #11](https://github.com/yessetz/lottery-analysis/pull/11) | `75259b70768d5a6209d67d4c98de0b85c6201bc2` | 2026-12-24T17:17:35Z |
+| LOT-032 | [lottery-web #9](https://github.com/yessetz/lottery-web/pull/9) | `d131d9a35fa8d4dee16c03963654a392eafb7778` | 2026-12-24T17:18:04Z |
+| LOT-032 | [lottery-infra #9](https://github.com/yessetz/lottery-infra/pull/9) | `3a83d59c9be22df84b82b2677020034668ff5c6f` | 2026-12-24T17:22:48Z |
+
+All eight M3 implementation PRs merged to main. See the [M3 integration record](done/LOT-032-comparisons/README.md) for measured acceptance and the live follow-up. Merge the grouped documentation closeouts to complete milestone status recording. LOT-040 is the next implementation task after M4 planning.

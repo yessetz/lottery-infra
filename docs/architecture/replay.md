@@ -139,4 +139,4 @@ flowchart TD
   H --> I[Review and milestone closeout]
 ```
 
-See [live synchronization and prediction lifecycle](forecasts.md), [local startup and recovery](../runbooks/local.md), and the [M3 acceptance task](../tasks/actual/LOT-032-comparisons/README.md).
+See [live synchronization and prediction lifecycle](forecasts.md), [local startup and recovery](../runbooks/local.md), and the [M3 acceptance task](../tasks/done/LOT-032-comparisons/README.md).

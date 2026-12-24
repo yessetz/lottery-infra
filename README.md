@@ -34,7 +34,7 @@ make test-replay-2024
 make test-live
 ```
 
-Install web dependencies with `npm ci` in lottery-web before the contract generation check. The browser integration suite uses an isolated fixture project that is cleaned up automatically. `test-live` checks the already-running real data stack. See the [local runbook](docs/runbooks/local.md) [M2 acceptance evidence](docs/tasks/done/LOT-022-reconciliation/evidence/acceptance.md) and [M3 replay acceptance](docs/tasks/actual/LOT-032-comparisons/evidence/acceptance.md).
+Install web dependencies with `npm ci` in lottery-web before the contract generation check. The browser integration suite uses an isolated fixture project that is cleaned up automatically. `test-live` checks the already-running real data stack. See the [local runbook](docs/runbooks/local.md), [M2 acceptance evidence](docs/tasks/done/LOT-022-reconciliation/evidence/acceptance.md) and [M3 replay acceptance](docs/tasks/done/LOT-032-comparisons/evidence/acceptance.md).
 
 ## Repositories
 
