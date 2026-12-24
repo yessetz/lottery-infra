@@ -15,7 +15,8 @@ Measure six registered historical models at identical target dates and ticket bu
 2. Validate all six models on the archive in `tests/integration/experimental_models.py`. Verify two reproducible 942-forecast runs.
 3. Preserve four baseline measurements in `tests/integration/replay.py`. Verify M3 metrics and input hash reproduced.
 4. Commit parameters and exact source revisions in `docs/research/lot-041-protocol.json`. Verify clean API and analysis commits from 2024.
-5. Preserve ledger backups outside version control in `tests/integration/isolated.py`. Verify private archive copy and aggregate reports.
+5. Evaluate 2025 once using the frozen protocol in `tests/integration/experimental_models.py`. Verify 942 evaluations and no source calls.
+6. Preserve ledger backups outside version control in `tests/integration/isolated.py`. Verify private archive copy and aggregate reports.
 
 ```mermaid
 flowchart TD
@@ -23,8 +24,11 @@ flowchart TD
   N1 --> N2[Validate all six models on the archive]
   N2 --> N3[Preserve four baseline measurements]
   N3 --> N4[Commit parameters and exact source revisions]
-  N4 --> N5[Preserve ledger backups outside version control]
-  N5 --> Z[Save evidence for review]
+  N4 --> N5[Evaluate 2025 once using the frozen protocol]
+  N5 --> N6[Preserve ledger backups outside version control]
+  N5 -->|Interrupted| R[Inspect preserved original run]
+  R -->|Recover original ledger| N6
+  N6 --> Z[Save evidence for review]
   N2 -->|Invalid or unavailable| F[Show failure and preserve prior state]
   F -->|Recheck snapshot or restore service| A
 ```
@@ -35,13 +39,17 @@ flowchart TD
 
 [Fixture evidence](evidence/synthetic.json) · [2024 results](evidence/2024-validation.json)
 
+[Measured results and restore checks](evidence/acceptance.md) · [2025 final evaluation](evidence/2025-final.json)
+
+The single 2025 evaluation completed with 942 tickets and zero provider calls after protocol commit `7e506de`. Neither experimental method showed a clear advantage over uniform. Both saved ledgers restored with matching prediction digests. The local upgrade and all four live browser checks passed.
+
 ## Data, risks and recovery
 
 Pinned revisions, model configuration, seeds, input dates, checksums, Git SHA and code hashes stay in the existing immutable ledger. The API is the sole persistent writer. No migration is needed. Late corrections and missing publication times limit retrospective claims. The UI labels date-only reconstructions. A failed job requires recovery with the same model source and a recorded reason. Keep every prior run and restore compatible images before retrying. Disable new experimental submissions before rollback and retain a compatible reader for six-model reports.
 
 ## Review and history
 
-Step 8 of 8. Review LOT-040 API → Analysis → Web → Infra and then LOT-041 in the same order. Updated 2026-12-24T23:33:57+00:00. The final period remains reserved until this protocol commit. Awaiting the single evaluation, cross-repository review and CI. Keep this record in actual until implementation merges. Record the merge time and SHA in milestone closeout.
+Step 8 of 8. Review LOT-040 API → Analysis → Web → Infra and then LOT-041 in the same order. Updated 2026-12-24T23:39:53+00:00. The frozen final evaluation is complete. Awaiting cross-repository review and CI. Keep this record in actual until implementation merges. Record the merge time and SHA in milestone closeout.
 
 | Requirement | Step | Diagram/node | Source path | Test ID | Evidence | Status |
 |---|---|---|---|---|---|---|
@@ -49,4 +57,5 @@ Step 8 of 8. Review LOT-040 API → Analysis → Web → Infra and then LOT-041 
 | R2 | Validate all six models on the archive | N2 | tests/integration/experimental_models.py | make test-experimental-2024 | two reproducible 942-forecast runs | local pass |
 | R3 | Preserve four baseline measurements | N3 | tests/integration/replay.py | make test-replay-2024 | M3 metrics and input hash reproduced | local pass |
 | R4 | Commit parameters and exact source revisions | N4 | docs/research/lot-041-protocol.json | verify_freeze | clean API and analysis commits from 2024 | local pass |
-| R5 | Preserve ledger backups outside version control | N5 | tests/integration/isolated.py | make test-experimental-2024 | private archive copy and aggregate reports | local pass |
+| R5 | Evaluate 2025 once using the frozen protocol | N5 | tests/integration/experimental_models.py | make evaluate-2025 | 942 evaluated tickets and zero provider calls | local pass |
+| R6 | Preserve ledger backups outside version control | N6 | tests/integration/isolated.py | pg_restore and digest | both dumps restored with matching prediction hashes | local pass |

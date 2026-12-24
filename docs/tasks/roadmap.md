@@ -41,7 +41,7 @@ flowchart TD
   T030 --> T031[LOT-031 baselines]
   T031 --> T032[LOT-032 comparisons]
   T032 --> T040[LOT-040 advanced heat maps]
-  T032 --> T041[LOT-041 experimental models]
+  T040 --> T041[LOT-041 experimental models]
   T040 --> T050[LOT-050 AWS review]
   T041 --> T050
   T050 --> Approve{User approves provisioning}
@@ -118,4 +118,4 @@ All eight M2 implementation PRs merged to main. See the [M2 integration record](
 | LOT-032 | [lottery-web #9](https://github.com/yessetz/lottery-web/pull/9) | `d131d9a35fa8d4dee16c03963654a392eafb7778` | 2026-12-24T17:18:04Z |
 | LOT-032 | [lottery-infra #9](https://github.com/yessetz/lottery-infra/pull/9) | `3a83d59c9be22df84b82b2677020034668ff5c6f` | 2026-12-24T17:22:48Z |
 
-All eight M3 implementation PRs merged to main. See the [M3 integration record](done/LOT-032-comparisons/README.md) for measured acceptance and the live follow-up. M3 closeouts merged in [API #16](https://github.com/yessetz/lottery-api/pull/16), [Analysis #12](https://github.com/yessetz/lottery-analysis/pull/12), [Web #10](https://github.com/yessetz/lottery-web/pull/10) and [Infra #10](https://github.com/yessetz/lottery-infra/pull/10). M4 begins with LOT-040.
+All eight M3 implementation PRs merged to main. See the [M3 integration record](done/LOT-032-comparisons/README.md) for measured acceptance and the live follow-up. M3 closeouts merged in [API #16](https://github.com/yessetz/lottery-api/pull/16), [Analysis #12](https://github.com/yessetz/lottery-analysis/pull/12), [Web #10](https://github.com/yessetz/lottery-web/pull/10) and [Infra #10](https://github.com/yessetz/lottery-infra/pull/10). The M4 implementation reviews are stacked in LOT-040 then LOT-041 order.

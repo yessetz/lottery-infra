@@ -121,7 +121,7 @@ Each fixed-window frequency estimate is (hits + 100 × fair inclusion probabilit
 
 Per-date Brier averages squared error over the eligible numbers of each pool. Brier skill compares mean Brier on paired targets with the corresponding analytic uniform reference. The report includes per-date, cumulative and rolling-30 skill, an equal-budget white hit distribution, red hit rate and mean overlap. Uncertainty uses 1,000 seeded circular moving-block resamples of paired dates, up to ten targets per block, and 2.5th and 97.5th percentile skill. Empty or single-target runs have no uncertainty interval. A model's Git SHA and source checksum bind the generation provenance. The report also records its own code hash, algorithm version, input hash and seed.
 
-Use 2024 for initial validation. Reserve 2025 as the final evaluation period after the experimental model specifications are frozen. Position-specific and other advanced heat maps and further models are tracked in M4.
+M4 used 2024 for validation and 2025 for the single final evaluation after freezing specifications. See LOT-041 in the [task index](../tasks/README.md) for aggregate results and restore checks.
 
 ## Task dependencies and operations
 
@@ -180,4 +180,4 @@ The decay model uses 10⁹ as its fixed-point scale. Weight at age a equals roun
   Preserved --> [*]
 ```
 
-The 2025 period is historical and was reserved for model evaluation. Winning numbers already exist in the local archive. During generation the worker sees only prior eligible revisions. Once aggregate results are available the period is consumed. Any further design or model selection needs a different untouched period. Pairing and intervals describe uncertainty in this sample. No adjustment is made for testing multiple models or pools.
+The 2025 period is historical and was reserved for model evaluation. Winning numbers already exist in the local archive. During generation the worker sees only prior eligible revisions. The final evaluation is complete and the period is consumed. Any further design or model selection needs a different untouched period. Pairing and intervals describe uncertainty in this sample. No adjustment is made for testing multiple models or pools.
