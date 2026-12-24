@@ -11,6 +11,7 @@ x-api: &api
     DATA_MODE: ${DATA_MODE:-live}
     WORKER_TOKEN: ${WORKER_TOKEN:?Run make start to generate configuration}
     FIXTURE_NOW: ${FIXTURE_NOW:-2026-12-17T12:00:00Z}
+    FIXTURE_HISTORY_START: ${FIXTURE_HISTORY_START:-2026-12-12}
     FIXTURE_SCENARIO: ${FIXTURE_SCENARIO:-initial}
 services:
   db:

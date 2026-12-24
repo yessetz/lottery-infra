@@ -53,3 +53,9 @@ reconcile:
 	$(LIVE) run --build --rm --no-deps sync python -m app.cli reconcile
 reconcile-fixture:
 	$(FIXTURE) run --build --rm --no-deps sync python -m app.cli reconcile
+
+.PHONY: test-replay test-replay-2024
+test-replay:
+	python3 tests/integration/replay.py
+test-replay-2024:
+	python3 tests/integration/replay.py --real-2024
