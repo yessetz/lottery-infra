@@ -82,6 +82,10 @@ The M2 regression repaired exactly 2026-12-14 and 2026-12-19, scored the three l
 
 Local backup remains outside version control. Restore in a separate project to verify recovery before any planned change to a populated live volume. Migration downgrade guards protect existing replay records.
 
+## Live scheduler follow-up
+
+On 2026-12-24T17:24:28+00:00, all five services were healthy on migration `008_replay_comparisons`. Periodic sync run 201 imported one due drawing with one provider request. The confirmed count advanced from 1,449 to 1,450, with the latest confirmed drawing dated 2026-12-23. Runs 221–223 then completed with zero requested dates, zero new revisions, zero source calls and zero outstanding gaps. Database inspection confirmed 1,450 result revisions and 1,450 dispatched result events. The live forecast, evaluation and replay run counts were all zero. The three read-only browser checks passed again against the running stack. The generated API and worker contracts and TypeScript client matched the original schema hashes. All four final merged trees matched the tested implementation branches.
+
 ## Review order
 
 | Order | Task | Repository and PR | Initial target |
@@ -95,4 +99,4 @@ Local backup remains outside version control. Restore in a separate project to v
 | 7 | LOT-032 | [Web #9](https://github.com/yessetz/lottery-web/pull/9) | main |
 | 8 | LOT-032 | [Infra #9](https://github.com/yessetz/lottery-infra/pull/9) | main |
 
-After review and the dependency merges, record exact merge SHAs and times in the grouped M3 documentation closeout. M4 advanced heat maps and experimental models follow.
+All eight implementation PRs merged to main in the order recorded above. See the [verified merge table](../../../roadmap.md#verified-m3-implementation-merges). M4 advanced heat maps and experimental models follow.

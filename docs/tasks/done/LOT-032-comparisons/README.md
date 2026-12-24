@@ -1,7 +1,7 @@
 # LOT-032 • M3 historical replay integration and comparison acceptance
 
-- State: actual, awaiting review. Owner: yessetz/lottery-infra. Milestone: M3. Priority: milestone-critical.
-- Created and updated UTC: 2026-12-23T21:03:19+00:00. History: planned → active → awaiting review.
+- State: done, merged. Owner: yessetz/lottery-infra. Milestone: M3. Priority: milestone-critical.
+- Created UTC: 2026-12-23T21:03:19+00:00. Updated UTC: 2026-12-24T17:24:28+00:00. History: planned → active → awaiting review → merged → done.
 - Branch: `feat/LOT-032-comparisons`. Dependencies: API LOT-030 #13 and Analysis #9, API LOT-031 #14 and Analysis #10, API LOT-032 #15, Analysis #11, Web #9.
 - Scope: M3 historical replay integration and comparison acceptance. M4 advanced heat maps and M5 deployment are subsequent milestones.
 
@@ -35,12 +35,16 @@ The populated live database was backed up and upgraded from 006 to 008. All 1,44
 
 | Requirement | Step | Diagram/node | Source path | Test ID | Evidence | Status |
 |---|---|---|---|---|---|---|
-| R1 | Isolated cold start and matching contracts | N1,N2 | compose.yaml, scripts/check_contracts.py, tests/integration/replay.py | make check-contracts, make test-replay | Passed | actual |
-| R2 | Durable paired runs, equal budgets and reproducibility | N3,N4,N5,N6,N7 | tests/integration/replay.py | make test-replay, make test-replay-2024 | 5 fixture and 157 real paired dates, 2 runs each, zero replay calls | actual |
-| R3 | Browser creation, comparison and target inspection | N3,N8 | tests/e2e/experiments.spec.ts | make test-replay, make test-replay-2024 | Two browser tests passed, screenshots and mobile checks | actual |
-| R4 | Live migration and existing forecast/sync regression | N10,N11 | tests/integration/live.py, tests/integration/run.py | make test-integration, make test-live | Six regression and live browser tests passed, 1,449 revisions preserved | actual |
-| R5 | Isolated recovery and cleanup | N9,N12 | tests/integration/replay.py | make test-replay, make test-replay-2024 | Repeat after restart, both projects removed | actual |
-
-Next review action is to merge implementation PRs in the documented dependency order. Record exact merges after review in a grouped M3 documentation closeout.
+| R1 | Isolated cold start and matching contracts | N1,N2 | compose.yaml, scripts/check_contracts.py, tests/integration/replay.py | make check-contracts, make test-replay | Passed | done |
+| R2 | Durable paired runs, equal budgets and reproducibility | N3,N4,N5,N6,N7 | tests/integration/replay.py | make test-replay, make test-replay-2024 | 5 fixture and 157 real paired dates, 2 runs each, zero replay calls | done |
+| R3 | Browser creation, comparison and target inspection | N3,N8 | tests/e2e/experiments.spec.ts | make test-replay, make test-replay-2024 | Two browser tests passed, screenshots and mobile checks | done |
+| R4 | Live migration and existing forecast/sync regression | N10,N11 | tests/integration/live.py, tests/integration/run.py | make test-integration, make test-live | Six regression and live browser tests passed, 1,449 revisions preserved | done |
+| R5 | Isolated recovery and cleanup | N9,N12 | tests/integration/replay.py | make test-replay, make test-replay-2024 | Repeat after restart, both projects removed | done |
 
 Review [PR #9](https://github.com/yessetz/lottery-infra/pull/9). Implementation commit `80a5d30f000012ad5bae687d051d59b458c7ffc4`. Base `main`, eventual `main`.
+
+Merge confirmation: [PR #9](https://github.com/yessetz/lottery-infra/pull/9) merged to main at 2026-12-24T17:22:48Z, SHA `3a83d59c9be22df84b82b2677020034668ff5c6f`. Scoped acceptance tests and GitHub CI passed. Closeout recorded 2026-12-24T17:24:28+00:00.
+
+CI evidence: [Check 1](https://github.com/yessetz/lottery-infra/actions/runs/51437715632/job/158946761161), [Check 2](https://github.com/yessetz/lottery-infra/actions/runs/51437704443/job/158946724313).
+
+Integration evidence: [LOT-032 measured acceptance](https://github.com/yessetz/lottery-infra/blob/04894bba943460c148c2fbfc8f3c8c5b9b86d0d7/docs/tasks/actual/LOT-032-comparisons/evidence/acceptance.md). Next milestone is M4, beginning with LOT-040 advanced heat maps after planning.
