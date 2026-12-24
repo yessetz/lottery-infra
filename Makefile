@@ -59,3 +59,9 @@ test-replay:
 	python3 tests/integration/replay.py
 test-replay-2024:
 	python3 tests/integration/replay.py --real-2024
+
+.PHONY: test-heatmaps test-heatmaps-2024
+test-heatmaps:
+	python3 tests/integration/heatmaps.py
+test-heatmaps-2024:
+	python3 tests/integration/heatmaps.py --real-2024

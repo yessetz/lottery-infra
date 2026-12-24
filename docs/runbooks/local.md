@@ -92,3 +92,7 @@ sequenceDiagram
   Worker->>API: complete leased job
   API-->>Browser: both pool results
 ```
+
+## Advanced heat maps
+
+See the [analysis workflow](../architecture/heatmaps.md) for fixture and isolated real-history checks.

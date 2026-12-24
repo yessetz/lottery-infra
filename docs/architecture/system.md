@@ -16,3 +16,5 @@ flowchart LR
 ```
 
 See the task records for implementation-specific diagrams and tests.
+
+[Advanced history maps](heatmaps.md) use the existing API job and private analysis worker path.

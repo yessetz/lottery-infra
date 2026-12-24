@@ -1,0 +1,85 @@
+{
+  "archive_counts": "1450|1450|35|246|1450",
+  "cache_seconds": 0.028,
+  "maps": {
+    "deviation-red-v1": {
+      "hits": 157,
+      "rows": 1,
+      "sample": 157,
+      "seconds_including_polling": 1.195,
+      "snapshot": "9035c1a0a0ca42fdc21cacdb5e8d8eecb658130d80bdc8c5943eb17c65e9bc19"
+    },
+    "deviation-white-v1": {
+      "hits": 785,
+      "rows": 1,
+      "sample": 157,
+      "seconds_including_polling": 0.888,
+      "snapshot": "ec4414bbca2da09c00b1f4e0da366033e95b727fb43ccdfac3e8795e2e7be2a6"
+    },
+    "pairs-white-v1": {
+      "hits": 1570,
+      "rows": 69,
+      "sample": 157,
+      "seconds_including_polling": 1.653,
+      "snapshot": "8c7b438fab0284db280f8c042663022b40ee9bb0fcc72e0b47d7df696ef0d0cd"
+    },
+    "pairs-white_red-v1": {
+      "hits": 785,
+      "rows": 69,
+      "sample": 157,
+      "seconds_including_polling": 1.131,
+      "snapshot": "aebd76df13ad6694dbb17c4f701a1f4e81efe13c139588d8e3086545712481b2"
+    },
+    "positions-white-v1": {
+      "hits": 785,
+      "rows": 5,
+      "sample": 157,
+      "seconds_including_polling": 0.645,
+      "snapshot": "f0d9409e4ae48df8c578db242bae23f23e23a2d8313a7561bc5d340abc0cf9de"
+    },
+    "recurrence-red-v1": {
+      "hits": 131,
+      "rows": 7,
+      "sample": 157,
+      "seconds_including_polling": 1.241,
+      "snapshot": "088aca0822a4643a206998edd9a9c33a08e667dbae275e732e906ed048a3e344"
+    },
+    "recurrence-white-v1": {
+      "hits": 716,
+      "rows": 7,
+      "sample": 157,
+      "seconds_including_polling": 0.855,
+      "snapshot": "5731fc542ceaa42dc585a8772deebbb5260cf51966f3b5ad7a6f525dee965a0e"
+    },
+    "temporal-red-month-v1": {
+      "hits": 157,
+      "rows": 12,
+      "sample": 157,
+      "seconds_including_polling": 1.123,
+      "snapshot": "80b462c33c9f290aa0f99457f7470b83403952497e82fd2ecab2b3cfaa94be3c"
+    },
+    "temporal-red-year-v1": {
+      "hits": 157,
+      "rows": 1,
+      "sample": 157,
+      "seconds_including_polling": 0.834,
+      "snapshot": "a8416e76a0bec72dd9d5cc062672ad6f2c6f3e4c8d49c40bf07b0cee06684ab2"
+    },
+    "temporal-white-month-v1": {
+      "hits": 785,
+      "rows": 12,
+      "sample": 157,
+      "seconds_including_polling": 0.857,
+      "snapshot": "84d4f2238acae445d77cad17b4d338a04920a3319edbf6ba0258faecfa94a6d5"
+    },
+    "temporal-white-year-v1": {
+      "hits": 785,
+      "rows": 1,
+      "sample": 157,
+      "seconds_including_polling": 1.107,
+      "snapshot": "735d7c795acd93e96e1a60dca5c70e424b81964bcbd1c827d72a0e569a91eb92"
+    }
+  },
+  "mode": "live",
+  "source_calls_during_analysis": 0
+}
