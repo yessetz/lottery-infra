@@ -65,3 +65,11 @@ test-heatmaps:
 	python3 tests/integration/heatmaps.py
 test-heatmaps-2024:
 	python3 tests/integration/heatmaps.py --real-2024
+
+.PHONY: test-experimental-models test-experimental-2024 evaluate-2025
+test-experimental-models:
+	python3 tests/integration/experimental_models.py fixture
+test-experimental-2024:
+	python3 tests/integration/experimental_models.py validation-2024
+evaluate-2025:
+	python3 tests/integration/experimental_models.py final-2025
