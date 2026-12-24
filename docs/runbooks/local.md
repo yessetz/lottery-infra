@@ -41,7 +41,7 @@ Before upgrading an existing stack, back up the live database to a private local
 
 ## Historical experiments
 
-Select Experiments from the web navigation. Choose historical dates, models, seed and tickets per model per drawing. Preview coverage, exclusions and the common ticket budget, then start the run. Progress and failed jobs are available under the saved experiment. Inspect paired metrics, trends, ticket distributions, individual predictions, result revision and provenance. The default 2024 calendar year is the initial validation period. The 2025 period is reserved for subsequent final evaluation after freezing model specifications.
+Select Experiments from the web navigation. Choose historical dates, models, seed and tickets per model per drawing. Preview coverage, exclusions and the common ticket budget, then start the run. Progress and failed jobs are available under the saved experiment. Inspect paired metrics, trends, ticket distributions, individual predictions, result revision and provenance. The default 2024 calendar year is the initial validation period. The frozen 2025 evaluation is complete. See LOT-041 for the six-model results.
 
 Replay uses pinned earlier stored revisions and retains its original result revision across archive corrections. Date-only reconstruction is displayed wherever historical publication evidence is incomplete. The API controls the reveal of actual results after generation. Run creation, preview, comparison and replay recovery use the existing archive.
 

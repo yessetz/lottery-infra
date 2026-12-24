@@ -1,6 +1,6 @@
 # LOT-041 • Experimental replay models
 
-- State: actual, active. Owner: yessetz/lottery-infra. Priority: milestone-critical. Milestone: M4.
+- State: actual, awaiting review. Owner: yessetz/lottery-infra. Priority: milestone-critical. Milestone: M4.
 - Created UTC: 2026-12-24T23:26:22+00:00. History: planned → active.
 - Branch: `feat/LOT-041-experimental-models` from `feat/LOT-040-advanced-heatmaps`. Eventual base `main`. Depends on LOT-032 comparisons and the local LOT-040 contract branch.
 - Scope: Isolated integration, architecture and measured acceptance. No provider changes, new games, live model changes or deployment.
@@ -59,3 +59,5 @@ Step 8 of 8. Review LOT-040 API → Analysis → Web → Infra and then LOT-041 
 | R4 | Commit parameters and exact source revisions | N4 | docs/research/lot-041-protocol.json | verify_freeze | clean API and analysis commits from 2024 | local pass |
 | R5 | Evaluate 2025 once using the frozen protocol | N5 | tests/integration/experimental_models.py | make evaluate-2025 | 942 evaluated tickets and zero provider calls | local pass |
 | R6 | Preserve ledger backups outside version control | N6 | tests/integration/isolated.py | pg_restore and digest | both dumps restored with matching prediction hashes | local pass |
+
+Implementation commit `7e506dec2ddf0ae5ae24452325b93a3678e56c26`. Review snapshot `8df655085afdd2b8b8a73366f14b83223fc810dd`. Review [API #18](https://github.com/yessetz/lottery-api/pull/18) → [Analysis #14](https://github.com/yessetz/lottery-analysis/pull/14) → [Web #12](https://github.com/yessetz/lottery-web/pull/12) → [Infra #12](https://github.com/yessetz/lottery-infra/pull/12). [CI and review status](https://github.com/yessetz/lottery-infra/pull/12/checks).

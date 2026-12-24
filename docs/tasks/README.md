@@ -11,7 +11,7 @@ Stable lookup: search `docs/tasks` for the task ID. The record directory moves w
 | LOT-022 | [M2 integration and periodic synchronization](done/LOT-022-reconciliation/README.md) | done | [#7](https://github.com/yessetz/lottery-infra/pull/7) |
 | LOT-032 | [M3 historical replay integration and comparison acceptance](done/LOT-032-comparisons/README.md) | done | [#9](https://github.com/yessetz/lottery-infra/pull/9) |
 | LOT-040 | [Advanced heat maps](actual/LOT-040-advanced-heatmaps/README.md) | actual | [#11](https://github.com/yessetz/lottery-infra/pull/11) |
-| LOT-041 | [Experimental replay models](actual/LOT-041-experimental-models/README.md) | actual | Pending publication |
+| LOT-041 | [Experimental replay models](actual/LOT-041-experimental-models/README.md) | actual | [#12](https://github.com/yessetz/lottery-infra/pull/12) |
 
 [Global reserved IDs and owners](roadmap.md)
 
