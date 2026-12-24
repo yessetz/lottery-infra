@@ -49,12 +49,12 @@ def wait_complete(url, ident):
     raise AssertionError(f"Replay {ident} exceeded completion deadline")
 
 
-def validate_run(run, report, dates, budget):
+def validate_run(run, report, dates, budget, models=MODELS):
     assert run["status"]=="completed" and run["eligible_targets"]==dates
     assert run["excluded_targets"]==0 and run["completed_targets"]==dates
-    assert run["frozen_forecasts"]==run["scored_forecasts"]==run["planned_forecasts"]==dates*len(MODELS)
-    assert run["planned_tickets"]==dates*len(MODELS)*budget
-    assert [m["model_name"] for m in report["models"]]==MODELS
+    assert run["frozen_forecasts"]==run["scored_forecasts"]==run["planned_forecasts"]==dates*len(models)
+    assert run["planned_tickets"]==dates*len(models)*budget
+    assert [m["model_name"] for m in report["models"]]==models
     paired=[point["target_date"] for point in report["models"][0]["series"]]
     assert len(set(paired))==dates
     for model in report["models"]:

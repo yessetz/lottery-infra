@@ -140,3 +140,44 @@ flowchart TD
 ```
 
 See [live synchronization and prediction lifecycle](forecasts.md), [local startup and recovery](../runbooks/local.md), and the [M3 acceptance task](../tasks/done/LOT-032-comparisons/README.md).
+
+## LOT-041 experimental replay
+
+The four M3 models stay checked by default. In Experiments opt into Exponential decay or Regularized gap. Preview uses the largest selected training window to exclude insufficient histories for all selected methods together. The replay-only catalog carries the parameter values through creation, generation, frozen predictions and run details. The private worker returns integer-weighted inclusion estimates, sampled tickets and any censored gap indicators. The API independently derives the expected probabilities before accepting a result. The live generator remains seeded uniform.
+
+```mermaid
+flowchart TD
+  A[Pin compatible earlier 300 draws] --> B[Select registered model and parameters]
+  B --> C[Age weights with half-life 30]
+  C --> D[Add 100 fair draws]
+  B --> E[Record gap or unseen indicator]
+  E --> F[Cap at 30 then mix with 90 percent uniform]
+  B --> G[Four original baselines]
+  D --> H[Verify integer interval sums]
+  F --> H
+  H --> I[Sample seeded distinct whites and independent red]
+  G --> J[Check all returned probabilities in API]
+  I --> J
+  J -->|Invalid| K[Reject completion and retry within lease policy]
+  K --> B
+  J -->|Valid| L[Freeze all target predictions]
+  L --> M[Reveal pinned result and score all tickets]
+  M --> N[Report paired Brier skill and overlap separately]
+```
+
+The decay model uses 10⁹ as its fixed-point scale. Weight at age a equals round(10⁹ × 2^(−a/30)). Normalize each pool's weighted inclusion counts after adding a 100-draw uniform prior. The gap model counts eligible misses since a hit. It gives number i the score uᵢ = 30 + min(gap,30) and probability 0.9k/M + 0.1kuᵢ/Σu, for k selected from M. Never-observed values receive the cap, with their identities recorded in the forecast. These hypotheses do not establish an advantage on independent fair drawings.
+
+```stateDiagram-v2
+  [*] --> Fixture
+  Fixture --> Validation: Two seeded smoke runs
+  Validation --> Validation: Independent repeat on 2024
+  Validation --> Frozen: Digests and reports match
+  Frozen --> Reserved: Verify committed protocol and source
+  Reserved --> Evaluating: Isolated 2025 archive
+  Evaluating --> Preserved: Export report and private backup
+  Evaluating --> Interrupted: Preserve available run and diagnose
+  Interrupted --> Preserved: Recover the original run
+  Preserved --> [*]
+```
+
+The 2025 period is historical and was reserved for model evaluation. Winning numbers already exist in the local archive. During generation the worker sees only prior eligible revisions. Once aggregate results are available the period is consumed. Any further design or model selection needs a different untouched period. Pairing and intervals describe uncertainty in this sample. No adjustment is made for testing multiple models or pools.
