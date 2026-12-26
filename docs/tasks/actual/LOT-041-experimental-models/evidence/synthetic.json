@@ -1,0 +1,317 @@
+{
+  "analysis_sha": "80185ab358351c2ea49e2089251809cd1c180065",
+  "archive_counts": "374|374|8|1|374",
+  "comparison_code_hash": "f09f22729e09af4b599fee249dd169558ae08059e9e80df1d174d9f852ed699e",
+  "configuration": {
+    "from": "2024-01-01",
+    "models": [
+      "seeded-uniform-v1",
+      "frequency-30-v1",
+      "frequency-100-v1",
+      "frequency-300-v1",
+      "exponential-decay-v1",
+      "regularized-gap-v1"
+    ],
+    "seed": "42",
+    "session": "main",
+    "tickets_per_draw": 2,
+    "to": "2024-01-10"
+  },
+  "evaluations": 120,
+  "forecasts_per_run": 30,
+  "history_basis": "date_only",
+  "mode": "synthetic",
+  "model_specs": [
+    {
+      "experimental": false,
+      "label": "Seeded uniform",
+      "name": "seeded-uniform-v1",
+      "parameters": {},
+      "smoothing": 0,
+      "version": {
+        "code_hash": "3506c47fe4b8ed5d41fd49e2a3b685df34dc58920d477f812784c42660956a0c",
+        "git_sha": "80185ab358351c2ea49e2089251809cd1c180065",
+        "model_key": "seeded-uniform",
+        "source_dirty": false,
+        "version": "1"
+      },
+      "window_size": 0
+    },
+    {
+      "experimental": false,
+      "label": "Frequency \u00b7 30 draws",
+      "name": "frequency-30-v1",
+      "parameters": {},
+      "smoothing": 100,
+      "version": {
+        "code_hash": "cd880a6173513863c7060695af7e50f4ca9097fe47a55e0c51043f76c90400bd",
+        "git_sha": "80185ab358351c2ea49e2089251809cd1c180065",
+        "model_key": "frequency-30",
+        "source_dirty": false,
+        "version": "1"
+      },
+      "window_size": 30
+    },
+    {
+      "experimental": false,
+      "label": "Frequency \u00b7 100 draws",
+      "name": "frequency-100-v1",
+      "parameters": {},
+      "smoothing": 100,
+      "version": {
+        "code_hash": "cd880a6173513863c7060695af7e50f4ca9097fe47a55e0c51043f76c90400bd",
+        "git_sha": "80185ab358351c2ea49e2089251809cd1c180065",
+        "model_key": "frequency-100",
+        "source_dirty": false,
+        "version": "1"
+      },
+      "window_size": 100
+    },
+    {
+      "experimental": false,
+      "label": "Frequency \u00b7 300 draws",
+      "name": "frequency-300-v1",
+      "parameters": {},
+      "smoothing": 100,
+      "version": {
+        "code_hash": "cd880a6173513863c7060695af7e50f4ca9097fe47a55e0c51043f76c90400bd",
+        "git_sha": "80185ab358351c2ea49e2089251809cd1c180065",
+        "model_key": "frequency-300",
+        "source_dirty": false,
+        "version": "1"
+      },
+      "window_size": 300
+    },
+    {
+      "experimental": true,
+      "label": "Exponential decay",
+      "name": "exponential-decay-v1",
+      "parameters": {
+        "half_life": 30,
+        "weight_scale": 1000000000
+      },
+      "smoothing": 100,
+      "version": {
+        "code_hash": "cdcf2950b665ddf51c1baa4fc15fc685c2463ffa44670b38a8304e9be9750d8f",
+        "git_sha": "80185ab358351c2ea49e2089251809cd1c180065",
+        "model_key": "exponential-decay",
+        "source_dirty": false,
+        "version": "1"
+      },
+      "window_size": 300
+    },
+    {
+      "experimental": true,
+      "label": "Regularized gap",
+      "name": "regularized-gap-v1",
+      "parameters": {
+        "gap_cap": 30,
+        "uniform_percent": 90
+      },
+      "smoothing": 0,
+      "version": {
+        "code_hash": "ebf787ca0d6d7af5591399371ebf5d45bd103e17c96ce05cb89e425b34287243",
+        "git_sha": "80185ab358351c2ea49e2089251809cd1c180065",
+        "model_key": "regularized-gap",
+        "source_dirty": false,
+        "version": "1"
+      },
+      "window_size": 300
+    }
+  ],
+  "models": [
+    {
+      "mean_match_percentage": 10.0,
+      "model_name": "seeded-uniform-v1",
+      "red_brier": 0.03698224852071006,
+      "red_hit_rate": 0.1,
+      "red_hits": 1,
+      "red_skill": 0.0,
+      "red_skill_interval": {
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "red_uniform_brier": 0.03698224852071006,
+      "target_count": 5,
+      "ticket_count": 10,
+      "white_brier": 0.06721277042638102,
+      "white_hit_distribution": [
+        6,
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "white_skill": 0.0,
+      "white_skill_interval": {
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "white_uniform_brier": 0.06721277042638102
+    },
+    {
+      "mean_match_percentage": 20.0,
+      "model_name": "frequency-30-v1",
+      "red_brier": 0.02188298729036098,
+      "red_hit_rate": 0.4,
+      "red_hits": 4,
+      "red_skill": 0.40828402366863914,
+      "red_skill_interval": {
+        "lower": 0.40828402366863914,
+        "upper": 0.40828402366863914
+      },
+      "red_uniform_brier": 0.03698224852071006,
+      "target_count": 5,
+      "ticket_count": 10,
+      "white_brier": 0.04547158184907204,
+      "white_hit_distribution": [
+        5,
+        2,
+        3,
+        0,
+        0,
+        0
+      ],
+      "white_skill": 0.32346812130177516,
+      "white_skill_interval": {
+        "lower": 0.32346812130177516,
+        "upper": 0.32346812130177516
+      },
+      "white_uniform_brier": 0.06721277042638102
+    },
+    {
+      "mean_match_percentage": 46.66666666666667,
+      "model_name": "frequency-100-v1",
+      "red_brier": 0.009245562130177513,
+      "red_hit_rate": 0.6,
+      "red_hits": 6,
+      "red_skill": 0.75,
+      "red_skill_interval": {
+        "lower": 0.75,
+        "upper": 0.75
+      },
+      "red_uniform_brier": 0.03698224852071006,
+      "target_count": 5,
+      "ticket_count": 10,
+      "white_brier": 0.02706406217181264,
+      "white_hit_distribution": [
+        0,
+        2,
+        5,
+        2,
+        1,
+        0
+      ],
+      "white_skill": 0.5973375000000001,
+      "white_skill_interval": {
+        "lower": 0.5973375000000001,
+        "upper": 0.5973375000000001
+      },
+      "white_uniform_brier": 0.06721277042638102
+    },
+    {
+      "mean_match_percentage": 65.0,
+      "model_name": "frequency-300-v1",
+      "red_brier": 0.0023113905325443792,
+      "red_hit_rate": 0.9,
+      "red_hits": 9,
+      "red_skill": 0.9375,
+      "red_skill_interval": {
+        "lower": 0.9375,
+        "upper": 0.9375
+      },
+      "red_uniform_brier": 0.03698224852071006,
+      "target_count": 5,
+      "ticket_count": 10,
+      "white_brier": 0.016859385108170553,
+      "white_hit_distribution": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        0
+      ],
+      "white_skill": 0.7491639609375,
+      "white_skill_interval": {
+        "lower": 0.7491639609375,
+        "upper": 0.7491639609375
+      },
+      "white_uniform_brier": 0.06721277042638102
+    },
+    {
+      "mean_match_percentage": 18.333333333333336,
+      "model_name": "exponential-decay-v1",
+      "red_brier": 0.017899376815257603,
+      "red_hit_rate": 0.2,
+      "red_hits": 2,
+      "red_skill": 0.5160008509154344,
+      "red_skill_interval": {
+        "lower": 0.5160008509154344,
+        "upper": 0.5160008509154344
+      },
+      "red_uniform_brier": 0.03698224852071006,
+      "target_count": 5,
+      "ticket_count": 10,
+      "white_brier": 0.039610386093583694,
+      "white_hit_distribution": [
+        4,
+        3,
+        3,
+        0,
+        0,
+        0
+      ],
+      "white_skill": 0.4106717244014002,
+      "white_skill_interval": {
+        "lower": 0.4106717244014002,
+        "upper": 0.4106717244014002
+      },
+      "white_uniform_brier": 0.06721277042638102
+    },
+    {
+      "mean_match_percentage": 3.3333333333333335,
+      "model_name": "regularized-gap-v1",
+      "red_brier": 0.037127419131012425,
+      "red_hit_rate": 0.2,
+      "red_hits": 2,
+      "red_skill": -0.0039254133025758975,
+      "red_skill_interval": {
+        "lower": -0.0039254133025758975,
+        "upper": -0.0039254133025758975
+      },
+      "red_uniform_brier": 0.03698224852071006,
+      "target_count": 5,
+      "ticket_count": 10,
+      "white_brier": 0.06761970256664988,
+      "white_hit_distribution": [
+        10,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "white_skill": -0.006054387249437854,
+      "white_skill_interval": {
+        "lower": -0.006054387249437854,
+        "upper": -0.006054387249437854
+      },
+      "white_uniform_brier": 0.06721277042638102
+    }
+  ],
+  "paired_dates": 5,
+  "prediction_sha256": "feb871ef9eccb78898ce446324b9a28e270eeadd1ecc83a882631eb131282edb",
+  "report_input_hash": "7b76e33e3d6c086f000434bddd44081abf7ce9495d8e7637e88dcfbf910fec21",
+  "run_ids": [
+    1,
+    2
+  ],
+  "runs": 2,
+  "server_git_sha": "5d8185c65d4d54195548e426bec468948a2731af",
+  "snapshot_hash": "ca2072e667b8cca2fb528bf1c8833c542cd23b85a203004a499d9fa8dc0d0515",
+  "source_calls_during_replay": 0,
+  "source_dirty": false,
+  "tickets_per_run": 60
+}

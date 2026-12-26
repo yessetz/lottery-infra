@@ -43,3 +43,7 @@ Install web dependencies with `npm ci` in lottery-web before the contract genera
 - [Web](https://github.com/yessetz/lottery-web): typed client and dashboard.
 
 [Task index](docs/tasks/README.md) · [Architecture](docs/architecture/system.md) · [Storage and state diagrams](docs/architecture/storage.md) · [Forecast lifecycle](docs/architecture/forecasts.md) · [Historical replay](docs/architecture/replay.md)
+
+## Advanced research
+
+History includes [sorted positions, temporal rates, pairs, recurrence and deviation](docs/architecture/heatmaps.md). Experiments offers two opt-in historical models alongside the original four. Read the [research methods](docs/architecture/replay.md) and [local validation runbook](docs/runbooks/local.md) before running archive checks. Use `make test-heatmaps` and `make test-experimental-models` for offline fixtures.
