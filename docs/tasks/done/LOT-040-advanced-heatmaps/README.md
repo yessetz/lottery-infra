@@ -1,8 +1,8 @@
 # LOT-040 • Advanced heat maps
 
-- State: actual, awaiting review. Owner: yessetz/lottery-infra. Priority: milestone-critical. Milestone: M4.
-- Created UTC: 2026-12-24T23:14:13+00:00. History: planned → active.
-- Branch: `feat/LOT-040-advanced-heatmaps` from `main`. Eventual base `main`. Depends on LOT-032 comparisons.
+- State: done, merged. Owner: yessetz/lottery-infra. Priority: milestone-critical. Milestone: M4.
+- Created UTC: 2026-12-24T23:14:13+00:00. History: planned → active → awaiting review → done. Updated UTC: 2026-12-26T16:18:40Z.
+- Branch: `feat/LOT-040-advanced-heatmaps` from `main`. Based on the LOT-032 comparisons.
 - Scope: Isolated integration, architecture and measured acceptance. No provider changes, new games, live model changes or deployment.
 
 ## Outcome
@@ -39,16 +39,18 @@ flowchart TD
 
 Each view uses the original scheduled dates, current confirmed revisions, effective pool sizes and missing dates. A versioned parameter and revision hash identifies each calculation. Existing jobs and heatmap_results support this without a migration. Sparse samples and multiple comparisons can exaggerate apparent trends. Treat these as descriptions of history. Corrections select a new cache identity. Preserve previous entries. The API remains the only persistent writer. Worker access uses private authenticated leases. After three failed attempts inspect the job error, repair the worker and version a changed calculation before retrying. For a rollback, drain current jobs and restore compatible images and the original Frequency view.
 
-## Review and history
+## Merge and verification
 
-Step 4 of 8. Review LOT-040 API → Analysis → Web → Infra and then LOT-041 in the same order. Updated 2026-12-24T23:25:46+00:00. Awaiting cross-repository review and CI. Keep this record in actual until implementation merges. Record the merge time and SHA in milestone closeout.
+Step 4 of 8. [PR #11](https://github.com/yessetz/lottery-infra/pull/11) merged into `main` at 2026-12-25T05:00:09Z in [`da326eab12436166f66389975647fb6c5af711dc`](https://github.com/yessetz/lottery-infra/commit/da326eab12436166f66389975647fb6c5af711dc). The merged files match the reviewed branch.
+
+The [branch build](https://github.com/yessetz/lottery-infra/actions/runs/51686128085), [pull request checks](https://github.com/yessetz/lottery-infra/actions/runs/51686134635) and [main build](https://github.com/yessetz/lottery-infra/actions/runs/51728467585) passed.
 
 | Requirement | Step | Diagram/node | Source path | Test ID | Evidence | Status |
 |---|---|---|---|---|---|---|
-| R1 | Start an isolated fixture or archive copy | N1 | tests/integration/isolated.py | make test-heatmaps-2024 | archive counts unchanged across analysis | local pass |
-| R2 | Validate all eleven analyses | N2 | tests/integration/heatmaps.py | make test-heatmaps-2024 | 157 dates and all expected counts | local pass |
-| R3 | Check filters and keyboard inspection | N3 | tests/e2e/heatmaps.spec.ts | make test-heatmaps | one browser scenario per mode | local pass |
-| R4 | Repair and correct then restart | N4 | tests/integration/heatmaps.py | make test-heatmaps | revised third slot and persisted cache | local pass |
-| R5 | Remove only disposable projects | N5 | tests/integration/isolated.py | make test-heatmaps | temporary volumes removed | local pass |
+| R1 | Start an isolated fixture or archive copy | N1 | tests/integration/isolated.py | make test-heatmaps-2024 | archive counts unchanged across analysis | done |
+| R2 | Validate all eleven analyses | N2 | tests/integration/heatmaps.py | make test-heatmaps-2024 | 157 dates and all expected counts | done |
+| R3 | Check filters and keyboard inspection | N3 | tests/e2e/heatmaps.spec.ts | make test-heatmaps | one browser scenario per mode | done |
+| R4 | Repair and correct then restart | N4 | tests/integration/heatmaps.py | make test-heatmaps | revised third slot and persisted cache | done |
+| R5 | Remove only disposable projects | N5 | tests/integration/isolated.py | make test-heatmaps | temporary volumes removed | done |
 
-Implementation commit `ab65b49761186c9fefb8a6d4098ca748f3da19ab`. Review [Api #17](https://github.com/yessetz/lottery-api/pull/17) → [Analysis #13](https://github.com/yessetz/lottery-analysis/pull/13) → [Web #11](https://github.com/yessetz/lottery-web/pull/11) → [Infra #11](https://github.com/yessetz/lottery-infra/pull/11). [CI and review status](https://github.com/yessetz/lottery-infra/pull/11/checks).
+Implementation commit `ab65b49761186c9fefb8a6d4098ca748f3da19ab`. Merge order [API #17](https://github.com/yessetz/lottery-api/pull/17) → [Analysis #13](https://github.com/yessetz/lottery-analysis/pull/13) → [Web #11](https://github.com/yessetz/lottery-web/pull/11) → [Infra #11](https://github.com/yessetz/lottery-infra/pull/11). [CI and review status](https://github.com/yessetz/lottery-infra/pull/11/checks).
