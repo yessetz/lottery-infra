@@ -17,7 +17,7 @@
 | LOT-030 | Replay | M3 | yessetz/lottery-api, yessetz/lottery-analysis | [API #13](https://github.com/yessetz/lottery-api/pull/13), [Analysis #9](https://github.com/yessetz/lottery-analysis/pull/9) |
 | LOT-031 | Baseline models | M3 | yessetz/lottery-api, yessetz/lottery-analysis | [API #14](https://github.com/yessetz/lottery-api/pull/14), [Analysis #10](https://github.com/yessetz/lottery-analysis/pull/10) |
 | LOT-032 | Comparisons | M3 | yessetz/lottery-api, yessetz/lottery-analysis, yessetz/lottery-web, yessetz/lottery-infra | [API #15](https://github.com/yessetz/lottery-api/pull/15), [Analysis #11](https://github.com/yessetz/lottery-analysis/pull/11), [Web #9](https://github.com/yessetz/lottery-web/pull/9), [Infra #9](https://github.com/yessetz/lottery-infra/pull/9) |
-| LOT-040 | Advanced heat maps | M4 | yessetz/lottery-api, yessetz/lottery-analysis, yessetz/lottery-web, yessetz/lottery-infra | [Api #17](https://github.com/yessetz/lottery-api/pull/17) → [Analysis #13](https://github.com/yessetz/lottery-analysis/pull/13) → [Web #11](https://github.com/yessetz/lottery-web/pull/11) → [Infra #11](https://github.com/yessetz/lottery-infra/pull/11) |
+| LOT-040 | Advanced heat maps | M4 | yessetz/lottery-api, yessetz/lottery-analysis, yessetz/lottery-web, yessetz/lottery-infra | [API #17](https://github.com/yessetz/lottery-api/pull/17) → [Analysis #13](https://github.com/yessetz/lottery-analysis/pull/13) → [Web #11](https://github.com/yessetz/lottery-web/pull/11) → [Infra #11](https://github.com/yessetz/lottery-infra/pull/11) |
 | LOT-041 | Experimental models | M4 | yessetz/lottery-api, yessetz/lottery-analysis, yessetz/lottery-web, yessetz/lottery-infra | [API #18](https://github.com/yessetz/lottery-api/pull/18) → [Analysis #14](https://github.com/yessetz/lottery-analysis/pull/14) → [Web #12](https://github.com/yessetz/lottery-web/pull/12) → [Infra #12](https://github.com/yessetz/lottery-infra/pull/12) |
 | LOT-050 | AWS review | M5 | yessetz/lottery-infra | Planned |
 | LOT-051 | Deployment | M5 | yessetz/lottery-infra | Planned |
@@ -118,4 +118,24 @@ All eight M2 implementation PRs merged to main. See the [M2 integration record](
 | LOT-032 | [lottery-web #9](https://github.com/yessetz/lottery-web/pull/9) | `d131d9a35fa8d4dee16c03963654a392eafb7778` | 2026-12-24T17:18:04Z |
 | LOT-032 | [lottery-infra #9](https://github.com/yessetz/lottery-infra/pull/9) | `3a83d59c9be22df84b82b2677020034668ff5c6f` | 2026-12-24T17:22:48Z |
 
-All eight M3 implementation PRs merged to main. See the [M3 integration record](done/LOT-032-comparisons/README.md) for measured acceptance and the live follow-up. M3 closeouts merged in [API #16](https://github.com/yessetz/lottery-api/pull/16), [Analysis #12](https://github.com/yessetz/lottery-analysis/pull/12), [Web #10](https://github.com/yessetz/lottery-web/pull/10) and [Infra #10](https://github.com/yessetz/lottery-infra/pull/10). The M4 implementation reviews are stacked in LOT-040 then LOT-041 order.
+All eight M3 implementation PRs merged to main. See the [M3 integration record](done/LOT-032-comparisons/README.md) for measured acceptance and the live follow-up. M3 closeouts merged in [API #16](https://github.com/yessetz/lottery-api/pull/16), [Analysis #12](https://github.com/yessetz/lottery-analysis/pull/12), [Web #10](https://github.com/yessetz/lottery-web/pull/10) and [Infra #10](https://github.com/yessetz/lottery-infra/pull/10).
+
+## Verified M4 implementation merges
+
+All eight PRs merged into `main`. At each merge the file tree matched the reviewed branch. The branch, PR and main builds passed for every change.
+
+| Task | Repository and PR | Merged SHA | UTC merge time |
+|---|---|---|---|
+| LOT-040 | [lottery-api #17](https://github.com/yessetz/lottery-api/pull/17) | [`880a9d69571e21c094313e67a8123c802d69f0c3`](https://github.com/yessetz/lottery-api/commit/880a9d69571e21c094313e67a8123c802d69f0c3) | 2026-12-25T04:54:38Z |
+| LOT-040 | [lottery-analysis #13](https://github.com/yessetz/lottery-analysis/pull/13) | [`cb42dff2da585f850605e66a79678a3635687a84`](https://github.com/yessetz/lottery-analysis/commit/cb42dff2da585f850605e66a79678a3635687a84) | 2026-12-25T04:56:42Z |
+| LOT-040 | [lottery-web #11](https://github.com/yessetz/lottery-web/pull/11) | [`11947707f7aa176cda1268a4475aeb3299f2aefc`](https://github.com/yessetz/lottery-web/commit/11947707f7aa176cda1268a4475aeb3299f2aefc) | 2026-12-25T04:58:25Z |
+| LOT-040 | [lottery-infra #11](https://github.com/yessetz/lottery-infra/pull/11) | [`da326eab12436166f66389975647fb6c5af711dc`](https://github.com/yessetz/lottery-infra/commit/da326eab12436166f66389975647fb6c5af711dc) | 2026-12-25T05:00:09Z |
+| LOT-041 | [lottery-api #18](https://github.com/yessetz/lottery-api/pull/18) | [`f4588dee828fb7073ac7f4f7795d84a1d25860d6`](https://github.com/yessetz/lottery-api/commit/f4588dee828fb7073ac7f4f7795d84a1d25860d6) | 2026-12-25T05:01:39Z |
+| LOT-041 | [lottery-analysis #14](https://github.com/yessetz/lottery-analysis/pull/14) | [`cefbce79b430a8642f5a796ad70cb975f77b288c`](https://github.com/yessetz/lottery-analysis/commit/cefbce79b430a8642f5a796ad70cb975f77b288c) | 2026-12-25T20:34:49Z |
+| LOT-041 | [lottery-web #12](https://github.com/yessetz/lottery-web/pull/12) | [`4010619f0730d59476eaa5262a8f93be6f9bb31e`](https://github.com/yessetz/lottery-web/commit/4010619f0730d59476eaa5262a8f93be6f9bb31e) | 2026-12-25T20:39:06Z |
+| LOT-041 | [lottery-infra #12](https://github.com/yessetz/lottery-infra/pull/12) | [`f23b7630901c0cfcba1b94e9c55c37198628c6d8`](https://github.com/yessetz/lottery-infra/commit/f23b7630901c0cfcba1b94e9c55c37198628c6d8) | 2026-12-26T16:14:06Z |
+
+- [LOT-040](done/LOT-040-advanced-heatmaps/README.md) covers five heat maps and [eleven measured configurations](done/LOT-040-advanced-heatmaps/evidence/maps-2024.json). White positions refer to sorted ranks.
+- [LOT-041](done/LOT-041-experimental-models/README.md) compares six historical models. The [paired results and backup verification](done/LOT-041-experimental-models/evidence/acceptance.md) cover two matching 2024 runs and the single frozen 2025 evaluation. Neither experimental method showed a clear advantage over uniform.
+
+The next planned task is LOT-050, the AWS cost and security review. Provisioning requires separate approval.
